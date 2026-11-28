@@ -6808,8 +6808,8 @@
     "blnomail": 0
    },
    "web": {
-    "leads": 36,
-    "cost": 127405,
+    "leads": 37,
+    "cost": 149473,
     "appts": 1,
     "mtgs": 1,
     "props": 1,
@@ -6821,9 +6821,9 @@
     "handled": 1,
     "done": 0,
     "wip": 0,
-    "backlog": 35,
+    "backlog": 36,
     "blnomail": 0,
-    "cv": 52
+    "cv": 56
    },
    "line": {
     "leads": 0,
@@ -9906,6 +9906,18 @@
    "vconn": 0,
    "vcalled": 0,
    "cappts": 0
+  },
+  "2026-11-29": {
+   "calls": 0,
+   "connected": 0,
+   "appts": 0,
+   "mtgs": 0,
+   "called": 0,
+   "leads": 1,
+   "vcalls": 0,
+   "vconn": 0,
+   "vcalled": 0,
+   "cappts": 0
   }
  },
  "fs": {
@@ -12981,10 +12993,10 @@
    "cv": 72
   },
   "2026-11-23": {
-   "spend": 104673,
-   "imp": 38165,
-   "clicks": 1128,
-   "cv": 47
+   "spend": 122238,
+   "imp": 44236,
+   "clicks": 1303,
+   "cv": 51
   }
  },
  "adperf_day": {
@@ -14063,16 +14075,22 @@
    "cv": 13
   },
   "2026-11-27": {
-   "spend": 20545,
-   "imp": 6773,
-   "clicks": 195,
+   "spend": 20561,
+   "imp": 6782,
+   "clicks": 196,
    "cv": 6
   },
   "2026-11-28": {
-   "spend": 5630,
-   "imp": 1606,
-   "clicks": 45,
-   "cv": 1
+   "spend": 20752,
+   "imp": 6792,
+   "clicks": 196,
+   "cv": 5
+  },
+  "2026-11-29": {
+   "spend": 2427,
+   "imp": 876,
+   "clicks": 23,
+   "cv": 0
   }
  },
  "ad_day": {
@@ -16936,8 +16954,8 @@
   },
   "2026-11-26": {
    "Meta/あおぞらTech": {
-    "spend": 4191,
-    "imp": 593,
+    "spend": 4193,
+    "imp": 594,
     "clicks": 21,
     "cv": 1
    },
@@ -16950,24 +16968,38 @@
   },
   "2026-11-27": {
    "Meta/あおぞらTech": {
-    "spend": 3232,
-    "imp": 418,
-    "clicks": 17,
+    "spend": 5678,
+    "imp": 695,
+    "clicks": 26,
     "cv": 0
    },
    "Meta/ウェビナー": {
-    "spend": 20545,
-    "imp": 6773,
-    "clicks": 195,
+    "spend": 20561,
+    "imp": 6782,
+    "clicks": 196,
     "cv": 6
    }
   },
   "2026-11-28": {
+   "Meta/あおぞらTech": {
+    "spend": 2055,
+    "imp": 363,
+    "clicks": 18,
+    "cv": 0
+   },
    "Meta/ウェビナー": {
-    "spend": 5630,
-    "imp": 1606,
-    "clicks": 45,
-    "cv": 1
+    "spend": 20752,
+    "imp": 6792,
+    "clicks": 196,
+    "cv": 5
+   }
+  },
+  "2026-11-29": {
+   "Meta/ウェビナー": {
+    "spend": 2427,
+    "imp": 876,
+    "clicks": 23,
+    "cv": 0
    }
   }
  },
@@ -42072,7 +42104,7 @@
    },
    "web": {
     "leads": 9,
-    "cost": 21730,
+    "cost": 21732,
     "appts": 1,
     "mtgs": 1,
     "props": 1,
@@ -42177,7 +42209,7 @@
    },
    "web": {
     "leads": 4,
-    "cost": 23777,
+    "cost": 26239,
     "appts": 0,
     "mtgs": 0,
     "props": 0,
@@ -42282,7 +42314,7 @@
    },
    "web": {
     "leads": 4,
-    "cost": 5630,
+    "cost": 22807,
     "appts": 0,
     "mtgs": 0,
     "props": 0,
@@ -42296,7 +42328,112 @@
     "wip": 0,
     "backlog": 4,
     "blnomail": 0,
-    "cv": 1
+    "cv": 5
+   },
+   "line": {
+    "leads": 0,
+    "cost": 0,
+    "appts": 0,
+    "mtgs": 0,
+    "props": 0,
+    "deals": 0,
+    "won": 0,
+    "won_amount": 0,
+    "called": 0,
+    "cappt": 0,
+    "handled": 0,
+    "done": 0,
+    "wip": 0,
+    "backlog": 0,
+    "blnomail": 0
+   },
+   "referral": {
+    "leads": 0,
+    "cost": 0,
+    "appts": 0,
+    "mtgs": 0,
+    "props": 0,
+    "deals": 0,
+    "won": 0,
+    "won_amount": 0,
+    "called": 0,
+    "cappt": 0,
+    "handled": 0,
+    "done": 0,
+    "wip": 0,
+    "backlog": 0,
+    "blnomail": 0
+   },
+   "caretech": {
+    "leads": 0,
+    "cost": 0,
+    "appts": 0,
+    "mtgs": 0,
+    "props": 0,
+    "deals": 0,
+    "won": 0,
+    "won_amount": 0,
+    "called": 0,
+    "cappt": 0,
+    "handled": 0,
+    "done": 0,
+    "wip": 0,
+    "backlog": 0,
+    "blnomail": 0
+   },
+   "other": {
+    "leads": 0,
+    "cost": 0,
+    "appts": 0,
+    "mtgs": 0,
+    "props": 0,
+    "deals": 0,
+    "won": 0,
+    "won_amount": 0,
+    "called": 0,
+    "cappt": 0,
+    "handled": 0,
+    "done": 0,
+    "wip": 0,
+    "backlog": 0,
+    "blnomail": 0
+   }
+  },
+  "2026-11-29": {
+   "event": {
+    "leads": 0,
+    "cost": 0,
+    "appts": 0,
+    "mtgs": 0,
+    "props": 0,
+    "deals": 0,
+    "won": 0,
+    "won_amount": 0,
+    "called": 0,
+    "cappt": 0,
+    "handled": 0,
+    "done": 0,
+    "wip": 0,
+    "backlog": 0,
+    "blnomail": 0
+   },
+   "web": {
+    "leads": 1,
+    "cost": 2427,
+    "appts": 0,
+    "mtgs": 0,
+    "props": 0,
+    "deals": 0,
+    "won": 0,
+    "won_amount": 0,
+    "called": 0,
+    "cappt": 0,
+    "handled": 0,
+    "done": 0,
+    "wip": 0,
+    "backlog": 1,
+    "blnomail": 0,
+    "cv": 0
    },
    "line": {
     "leads": 0,
