@@ -4612,12 +4612,12 @@
     "deals": 2,
     "won": 0,
     "won_amount": 0,
-    "called": 17,
+    "called": 18,
     "cappt": 1,
-    "handled": 17,
-    "done": 5,
+    "handled": 18,
+    "done": 6,
     "wip": 12,
-    "backlog": 24,
+    "backlog": 23,
     "blnomail": 1,
     "cv": 46
    },
@@ -4816,18 +4816,18 @@
    "web": {
     "leads": 43,
     "cost": 76187,
-    "appts": 3,
+    "appts": 4,
     "mtgs": 2,
     "props": 2,
-    "deals": 3,
+    "deals": 4,
     "won": 0,
     "won_amount": 0,
-    "called": 29,
-    "cappt": 2,
-    "handled": 29,
-    "done": 17,
-    "wip": 12,
-    "backlog": 12,
+    "called": 30,
+    "cappt": 3,
+    "handled": 30,
+    "done": 19,
+    "wip": 11,
+    "backlog": 11,
     "blnomail": 0,
     "cv": 44
    },
@@ -4910,12 +4910,12 @@
     "deals": 7,
     "won": 0,
     "won_amount": 0,
-    "called": 155,
+    "called": 160,
     "cappt": 4,
-    "handled": 157,
-    "done": 65,
-    "wip": 90,
-    "backlog": 363,
+    "handled": 162,
+    "done": 68,
+    "wip": 92,
+    "backlog": 358,
     "blnomail": 27
    },
    "web": {
@@ -6712,12 +6712,12 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 17,
+    "called": 18,
     "cappt": 0,
-    "handled": 17,
+    "handled": 18,
     "done": 15,
-    "wip": 2,
-    "backlog": 31,
+    "wip": 3,
+    "backlog": 30,
     "blnomail": 1,
     "cv": 79
    },
@@ -10040,16 +10040,16 @@
    "cappts": 0
   },
   "2026-11-30": {
-   "calls": 0,
-   "connected": 0,
-   "appts": 0,
+   "calls": 32,
+   "connected": 5,
+   "appts": 1,
    "mtgs": 0,
-   "called": 0,
+   "called": 8,
    "leads": 3,
-   "vcalls": 0,
-   "vconn": 0,
-   "vcalled": 0,
-   "cappts": 0
+   "vcalls": 32,
+   "vconn": 5,
+   "vcalled": 11,
+   "cappts": 1
   }
  },
  "fs": {
@@ -10599,7 +10599,7 @@
    },
    "2026-11": {
     "2026-11": 1,
-    "pending": 1
+    "pending": 2
    }
   },
   "2026-08": {
@@ -12611,6 +12611,24 @@
     "wons": 0,
     "wonamt": 0
    }
+  },
+  "2026-11-30": {
+   "vendor": {
+    "appts": 1,
+    "deals": 1,
+    "mtgs": 0,
+    "props": 0,
+    "wons": 0,
+    "wonamt": 0
+   },
+   "inhouse": {
+    "appts": 0,
+    "deals": 0,
+    "mtgs": 0,
+    "props": 0,
+    "wons": 0,
+    "wonamt": 0
+   }
   }
  },
  "webinars": [
@@ -12730,7 +12748,7 @@
    "imp": 41101,
    "clicks": 967,
    "leads": 64,
-   "deals": 0,
+   "deals": 1,
    "won": 0,
    "won_amount": 0
   },
@@ -28099,12 +28117,12 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 2,
+    "called": 3,
     "cappt": 0,
-    "handled": 2,
-    "done": 0,
+    "handled": 3,
+    "done": 1,
     "wip": 2,
-    "backlog": 4,
+    "backlog": 3,
     "blnomail": 1,
     "cv": 6
    },
@@ -29467,8 +29485,8 @@
     "called": 5,
     "cappt": 0,
     "handled": 5,
-    "done": 0,
-    "wip": 5,
+    "done": 1,
+    "wip": 4,
     "backlog": 3,
     "blnomail": 0,
     "cv": 8
@@ -29668,18 +29686,18 @@
    "web": {
     "leads": 5,
     "cost": 3040,
-    "appts": 0,
+    "appts": 1,
     "mtgs": 0,
     "props": 0,
-    "deals": 0,
+    "deals": 1,
     "won": 0,
     "won_amount": 0,
-    "called": 1,
-    "cappt": 0,
-    "handled": 1,
-    "done": 0,
+    "called": 2,
+    "cappt": 1,
+    "handled": 2,
+    "done": 1,
     "wip": 1,
-    "backlog": 3,
+    "backlog": 2,
     "blnomail": 0,
     "cv": 4
    },
@@ -30812,12 +30830,12 @@
     "deals": 7,
     "won": 0,
     "won_amount": 0,
-    "called": 155,
+    "called": 160,
     "cappt": 4,
-    "handled": 157,
-    "done": 65,
-    "wip": 90,
-    "backlog": 363,
+    "handled": 162,
+    "done": 68,
+    "wip": 92,
+    "backlog": 358,
     "blnomail": 27
    },
    "web": {
@@ -41744,12 +41762,12 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 0,
+    "called": 1,
     "cappt": 0,
-    "handled": 0,
+    "handled": 1,
     "done": 0,
-    "wip": 0,
-    "backlog": 12,
+    "wip": 1,
+    "backlog": 11,
     "blnomail": 0,
     "cv": 19
    },
@@ -43187,6 +43205,10 @@
   },
   "2026-11-23": {
    "called": 19,
+   "appointed": 1
+  },
+  "2026-11-30": {
+   "called": 8,
    "appointed": 1
   }
  }
