@@ -1,6 +1,6 @@
 {
  "title": "ホリエモンAI学校 介護校 ファネルダッシュボード",
- "generated_at": "2026-12-02",
+ "generated_at": "2026-12-03",
  "week_starts": [
   "2025-09-01",
   "2025-09-08",
@@ -2697,7 +2697,7 @@
   },
   "2026-02-23": {
    "event": {
-    "leads": 176,
+    "leads": 175,
     "cost": 616000,
     "appts": 2,
     "mtgs": 2,
@@ -2710,11 +2710,11 @@
     "handled": 3,
     "done": 1,
     "wip": 0,
-    "backlog": 154,
+    "backlog": 153,
     "blnomail": 2
    },
    "web": {
-    "leads": 1,
+    "leads": 2,
     "cost": null,
     "appts": 0,
     "mtgs": 0,
@@ -2727,7 +2727,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 1,
+    "backlog": 2,
     "blnomail": 0,
     "cv": null
    },
@@ -6076,10 +6076,10 @@
    "web": {
     "leads": 13,
     "cost": 37133,
-    "appts": 1,
+    "appts": 2,
     "mtgs": 1,
     "props": 1,
-    "deals": 1,
+    "deals": 2,
     "won": 0,
     "won_amount": 0,
     "called": 13,
@@ -6505,8 +6505,8 @@
     "called": 36,
     "cappt": 6,
     "handled": 36,
-    "done": 25,
-    "wip": 11,
+    "done": 28,
+    "wip": 8,
     "backlog": 0,
     "blnomail": 0,
     "cv": 48
@@ -6610,8 +6610,8 @@
     "called": 38,
     "cappt": 1,
     "handled": 38,
-    "done": 29,
-    "wip": 9,
+    "done": 32,
+    "wip": 6,
     "backlog": 2,
     "blnomail": 0,
     "cv": 70
@@ -6712,13 +6712,13 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 33,
+    "called": 45,
     "cappt": 0,
-    "handled": 33,
-    "done": 19,
-    "wip": 14,
-    "backlog": 15,
-    "blnomail": 1,
+    "handled": 45,
+    "done": 21,
+    "wip": 24,
+    "backlog": 3,
+    "blnomail": 0,
     "cv": 79
    },
    "line": {
@@ -6810,19 +6810,19 @@
    },
    "web": {
     "leads": 39,
-    "cost": 170445,
-    "appts": 1,
+    "cost": 170446,
+    "appts": 3,
     "mtgs": 1,
     "props": 1,
-    "deals": 1,
+    "deals": 3,
     "won": 0,
     "won_amount": 0,
-    "called": 2,
-    "cappt": 0,
-    "handled": 3,
-    "done": 0,
-    "wip": 2,
-    "backlog": 36,
+    "called": 18,
+    "cappt": 2,
+    "handled": 19,
+    "done": 3,
+    "wip": 15,
+    "backlog": 20,
     "blnomail": 0,
     "cv": 63
    },
@@ -6914,8 +6914,8 @@
     "blnomail": 0
    },
    "web": {
-    "leads": 5,
-    "cost": 11334,
+    "leads": 11,
+    "cost": 30160,
     "appts": 0,
     "mtgs": 0,
     "props": 0,
@@ -6927,9 +6927,9 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 5,
+    "backlog": 11,
     "blnomail": 0,
-    "cv": 6
+    "cv": 9
    },
    "line": {
     "leads": 0,
@@ -7950,7 +7950,7 @@
    "name": "CareTex東京",
    "date": "2026-02-23",
    "cost": 616000,
-   "leads": 175,
+   "leads": 174,
    "deals": 2,
    "won": 0,
    "won_amount": 0
@@ -10062,6 +10062,18 @@
    "vconn": 4,
    "vcalled": 9,
    "cappts": 1
+  },
+  "2026-12-02": {
+   "calls": 72,
+   "connected": 24,
+   "appts": 3,
+   "mtgs": 0,
+   "called": 28,
+   "leads": 6,
+   "vcalls": 72,
+   "vconn": 24,
+   "vcalled": 28,
+   "cappts": 3
   }
  },
  "fs": {
@@ -10519,7 +10531,7 @@
     "lost": 1
    },
    "2026-11": {
-    "pending": 1
+    "lost": 1
    }
   },
   "2025-11": {
@@ -10658,12 +10670,18 @@
    "2026-11": {
     "2026-11": 4,
     "pending": 1
+   },
+   "2026-12": {
+    "pending": 1
    }
   },
   "2026-11": {
    "2026-11": {
     "2026-11": 6,
     "pending": 4
+   },
+   "2026-12": {
+    "pending": 2
    }
   }
  },
@@ -12665,6 +12683,24 @@
     "wons": 0,
     "wonamt": 0
    }
+  },
+  "2026-12-02": {
+   "vendor": {
+    "appts": 3,
+    "deals": 3,
+    "mtgs": 0,
+    "props": 0,
+    "wons": 0,
+    "wonamt": 0
+   },
+   "inhouse": {
+    "appts": 0,
+    "deals": 0,
+    "mtgs": 0,
+    "props": 0,
+    "wons": 0,
+    "wonamt": 0
+   }
   }
  },
  "webinars": [
@@ -12944,7 +12980,7 @@
    "imp": 42873,
    "clicks": 698,
    "leads": 26,
-   "deals": 2,
+   "deals": 3,
    "won": 0,
    "won_amount": 0
   },
@@ -13185,10 +13221,10 @@
    "cv": 55
   },
   "2026-11-30": {
-   "spend": 7732,
-   "imp": 2778,
-   "clicks": 85,
-   "cv": 6
+   "spend": 20676,
+   "imp": 7328,
+   "clicks": 192,
+   "cv": 9
   }
  },
  "adperf_day": {
@@ -14285,10 +14321,22 @@
    "cv": 4
   },
   "2026-11-30": {
-   "spend": 7732,
-   "imp": 2778,
+   "spend": 7734,
+   "imp": 2779,
    "clicks": 85,
    "cv": 6
+  },
+  "2026-12-01": {
+   "spend": 6598,
+   "imp": 2113,
+   "clicks": 40,
+   "cv": 2
+  },
+  "2026-12-02": {
+   "spend": 6344,
+   "imp": 2436,
+   "clicks": 67,
+   "cv": 1
   }
  },
  "ad_day": {
@@ -17194,8 +17242,8 @@
   },
   "2026-11-29": {
    "Meta/あおぞらTech": {
-    "spend": 5179,
-    "imp": 921,
+    "spend": 5180,
+    "imp": 922,
     "clicks": 31,
     "cv": 3
    },
@@ -17208,16 +17256,38 @@
   },
   "2026-11-30": {
    "Meta/あおぞらTech": {
-    "spend": 3602,
-    "imp": 606,
-    "clicks": 15,
+    "spend": 5911,
+    "imp": 904,
+    "clicks": 30,
     "cv": 0
    },
    "Meta/ウェビナー": {
-    "spend": 7732,
-    "imp": 2778,
+    "spend": 7734,
+    "imp": 2779,
     "clicks": 85,
     "cv": 6
+   }
+  },
+  "2026-12-01": {
+   "Meta/あおぞらTech": {
+    "spend": 3573,
+    "imp": 539,
+    "clicks": 11,
+    "cv": 0
+   },
+   "Meta/ウェビナー": {
+    "spend": 6598,
+    "imp": 2113,
+    "clicks": 40,
+    "cv": 2
+   }
+  },
+  "2026-12-02": {
+   "Meta/ウェビナー": {
+    "spend": 6344,
+    "imp": 2436,
+    "clicks": 67,
+    "cv": 1
    }
   }
  },
@@ -18690,7 +18760,7 @@
   },
   "2026-02-26": {
    "event": {
-    "leads": 60,
+    "leads": 59,
     "cost": 0,
     "appts": 2,
     "mtgs": 2,
@@ -18703,11 +18773,11 @@
     "handled": 3,
     "done": 1,
     "wip": 0,
-    "backlog": 56,
+    "backlog": 55,
     "blnomail": 1
    },
    "web": {
-    "leads": 0,
+    "leads": 1,
     "cost": 0,
     "appts": 0,
     "mtgs": 0,
@@ -18720,7 +18790,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 0,
+    "backlog": 1,
     "blnomail": 0
    },
    "line": {
@@ -38548,10 +38618,10 @@
    "web": {
     "leads": 4,
     "cost": 13099,
-    "appts": 1,
+    "appts": 2,
     "mtgs": 1,
     "props": 1,
-    "deals": 1,
+    "deals": 2,
     "won": 0,
     "won_amount": 0,
     "called": 4,
@@ -40337,8 +40407,8 @@
     "called": 8,
     "cappt": 2,
     "handled": 8,
-    "done": 7,
-    "wip": 1,
+    "done": 8,
+    "wip": 0,
     "backlog": 0,
     "blnomail": 0,
     "cv": 9
@@ -40442,8 +40512,8 @@
     "called": 6,
     "cappt": 1,
     "handled": 6,
-    "done": 3,
-    "wip": 3,
+    "done": 5,
+    "wip": 1,
     "backlog": 0,
     "blnomail": 0,
     "cv": 10
@@ -40547,8 +40617,8 @@
     "called": 8,
     "cappt": 0,
     "handled": 8,
-    "done": 4,
-    "wip": 4,
+    "done": 6,
+    "wip": 2,
     "backlog": 0,
     "blnomail": 0,
     "cv": 10
@@ -41177,8 +41247,8 @@
     "called": 5,
     "cappt": 0,
     "handled": 5,
-    "done": 4,
-    "wip": 1,
+    "done": 5,
+    "wip": 0,
     "backlog": 0,
     "blnomail": 0,
     "cv": 9
@@ -41282,8 +41352,8 @@
     "called": 6,
     "cappt": 0,
     "handled": 6,
-    "done": 5,
-    "wip": 1,
+    "done": 6,
+    "wip": 0,
     "backlog": 0,
     "blnomail": 0,
     "cv": 9
@@ -41699,13 +41769,13 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 3,
+    "called": 7,
     "cappt": 0,
-    "handled": 3,
-    "done": 0,
-    "wip": 3,
-    "backlog": 4,
-    "blnomail": 1,
+    "handled": 7,
+    "done": 1,
+    "wip": 6,
+    "backlog": 0,
+    "blnomail": 0,
     "cv": 20
    },
    "line": {
@@ -41804,12 +41874,12 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 5,
+    "called": 11,
     "cappt": 0,
-    "handled": 5,
+    "handled": 11,
     "done": 1,
-    "wip": 4,
-    "backlog": 7,
+    "wip": 10,
+    "backlog": 1,
     "blnomail": 0,
     "cv": 19
    },
@@ -41909,12 +41979,12 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 8,
+    "called": 10,
     "cappt": 0,
-    "handled": 8,
+    "handled": 10,
     "done": 3,
-    "wip": 5,
-    "backlog": 4,
+    "wip": 7,
+    "backlog": 2,
     "blnomail": 0,
     "cv": 14
    },
@@ -42014,12 +42084,12 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 0,
+    "called": 4,
     "cappt": 0,
-    "handled": 0,
+    "handled": 4,
     "done": 0,
-    "wip": 0,
-    "backlog": 8,
+    "wip": 4,
+    "backlog": 4,
     "blnomail": 0,
     "cv": 13
    },
@@ -42119,12 +42189,12 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 0,
+    "called": 3,
     "cappt": 0,
-    "handled": 0,
+    "handled": 3,
     "done": 0,
-    "wip": 0,
-    "backlog": 4,
+    "wip": 3,
+    "backlog": 1,
     "blnomail": 0,
     "cv": 8
    },
@@ -42218,18 +42288,18 @@
    "web": {
     "leads": 7,
     "cost": 24374,
-    "appts": 0,
+    "appts": 1,
     "mtgs": 0,
     "props": 0,
-    "deals": 0,
+    "deals": 1,
     "won": 0,
     "won_amount": 0,
-    "called": 0,
-    "cappt": 0,
-    "handled": 0,
-    "done": 0,
-    "wip": 0,
-    "backlog": 7,
+    "called": 3,
+    "cappt": 1,
+    "handled": 3,
+    "done": 2,
+    "wip": 1,
+    "backlog": 4,
     "blnomail": 0,
     "cv": 10
    },
@@ -42329,12 +42399,12 @@
     "deals": 1,
     "won": 0,
     "won_amount": 0,
-    "called": 0,
+    "called": 4,
     "cappt": 0,
-    "handled": 1,
+    "handled": 5,
     "done": 0,
-    "wip": 0,
-    "backlog": 8,
+    "wip": 4,
+    "backlog": 4,
     "blnomail": 0,
     "cv": 14
    },
@@ -42434,12 +42504,12 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 0,
+    "called": 2,
     "cappt": 0,
-    "handled": 0,
+    "handled": 2,
     "done": 0,
-    "wip": 0,
-    "backlog": 4,
+    "wip": 2,
+    "backlog": 2,
     "blnomail": 0,
     "cv": 6
    },
@@ -42533,17 +42603,17 @@
    "web": {
     "leads": 4,
     "cost": 23910,
-    "appts": 0,
+    "appts": 1,
     "mtgs": 0,
     "props": 0,
-    "deals": 0,
+    "deals": 1,
     "won": 0,
     "won_amount": 0,
     "called": 1,
-    "cappt": 0,
+    "cappt": 1,
     "handled": 1,
-    "done": 0,
-    "wip": 1,
+    "done": 1,
+    "wip": 0,
     "backlog": 3,
     "blnomail": 0,
     "cv": 5
@@ -42637,7 +42707,7 @@
    },
    "web": {
     "leads": 3,
-    "cost": 22243,
+    "cost": 22244,
     "appts": 0,
     "mtgs": 0,
     "props": 0,
@@ -42742,7 +42812,7 @@
    },
    "web": {
     "leads": 3,
-    "cost": 11334,
+    "cost": 13645,
     "appts": 0,
     "mtgs": 0,
     "props": 0,
@@ -42847,7 +42917,7 @@
    },
    "web": {
     "leads": 2,
-    "cost": 0,
+    "cost": 10171,
     "appts": 0,
     "mtgs": 0,
     "props": 0,
@@ -42860,7 +42930,113 @@
     "done": 0,
     "wip": 0,
     "backlog": 2,
+    "blnomail": 0,
+    "cv": 2
+   },
+   "line": {
+    "leads": 0,
+    "cost": 0,
+    "appts": 0,
+    "mtgs": 0,
+    "props": 0,
+    "deals": 0,
+    "won": 0,
+    "won_amount": 0,
+    "called": 0,
+    "cappt": 0,
+    "handled": 0,
+    "done": 0,
+    "wip": 0,
+    "backlog": 0,
     "blnomail": 0
+   },
+   "referral": {
+    "leads": 0,
+    "cost": 0,
+    "appts": 0,
+    "mtgs": 0,
+    "props": 0,
+    "deals": 0,
+    "won": 0,
+    "won_amount": 0,
+    "called": 0,
+    "cappt": 0,
+    "handled": 0,
+    "done": 0,
+    "wip": 0,
+    "backlog": 0,
+    "blnomail": 0
+   },
+   "caretech": {
+    "leads": 0,
+    "cost": 0,
+    "appts": 0,
+    "mtgs": 0,
+    "props": 0,
+    "deals": 0,
+    "won": 0,
+    "won_amount": 0,
+    "called": 0,
+    "cappt": 0,
+    "handled": 0,
+    "done": 0,
+    "wip": 0,
+    "backlog": 0,
+    "blnomail": 0
+   },
+   "other": {
+    "leads": 0,
+    "cost": 0,
+    "appts": 0,
+    "mtgs": 0,
+    "props": 0,
+    "deals": 0,
+    "won": 0,
+    "won_amount": 0,
+    "called": 0,
+    "cappt": 0,
+    "handled": 0,
+    "done": 0,
+    "wip": 0,
+    "backlog": 0,
+    "blnomail": 0
+   }
+  },
+  "2026-12-02": {
+   "event": {
+    "leads": 0,
+    "cost": 0,
+    "appts": 0,
+    "mtgs": 0,
+    "props": 0,
+    "deals": 0,
+    "won": 0,
+    "won_amount": 0,
+    "called": 0,
+    "cappt": 0,
+    "handled": 0,
+    "done": 0,
+    "wip": 0,
+    "backlog": 0,
+    "blnomail": 0
+   },
+   "web": {
+    "leads": 6,
+    "cost": 6344,
+    "appts": 0,
+    "mtgs": 0,
+    "props": 0,
+    "deals": 0,
+    "won": 0,
+    "won_amount": 0,
+    "called": 0,
+    "cappt": 0,
+    "handled": 0,
+    "done": 0,
+    "wip": 0,
+    "backlog": 6,
+    "blnomail": 0,
+    "cv": 1
    },
    "line": {
     "leads": 0,
@@ -43354,8 +43530,8 @@
    "appointed": 1
   },
   "2026-11-30": {
-   "called": 26,
-   "appointed": 1
+   "called": 54,
+   "appointed": 3
   }
  }
 }
