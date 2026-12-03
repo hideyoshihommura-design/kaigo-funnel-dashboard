@@ -6270,8 +6270,8 @@
     "leads": 166,
     "cost": 583000,
     "appts": 8,
-    "mtgs": 6,
-    "props": 6,
+    "mtgs": 7,
+    "props": 7,
     "deals": 8,
     "won": 0,
     "won_amount": 0,
@@ -6715,8 +6715,8 @@
     "called": 45,
     "cappt": 0,
     "handled": 45,
-    "done": 21,
-    "wip": 24,
+    "done": 22,
+    "wip": 23,
     "backlog": 3,
     "blnomail": 0,
     "cv": 79
@@ -9671,7 +9671,7 @@
    "calls": 32,
    "connected": 17,
    "appts": 1,
-   "mtgs": 0,
+   "mtgs": 1,
    "called": 17,
    "leads": 5,
    "vcalls": 32,
@@ -10076,13 +10076,13 @@
    "cappts": 3
   },
   "2026-12-03": {
-   "calls": 0,
+   "calls": 9,
    "connected": 0,
    "appts": 0,
    "mtgs": 0,
    "called": 0,
    "leads": 4,
-   "vcalls": 0,
+   "vcalls": 9,
    "vconn": 0,
    "vcalled": 0,
    "cappts": 0
@@ -10467,6 +10467,12 @@
    "wons": 0,
    "wonamt": 0
   },
+  "2026-10-30": {
+   "mtgs": 1,
+   "props": 0,
+   "wons": 0,
+   "wonamt": 0
+  },
   "2026-11-05": {
    "mtgs": 5,
    "props": 5,
@@ -10518,6 +10524,12 @@
   "2026-12-01": {
    "mtgs": 2,
    "props": 2,
+   "wons": 0,
+   "wonamt": 0
+  },
+  "2026-12-03": {
+   "mtgs": 0,
+   "props": 1,
    "wons": 0,
    "wonamt": 0
   }
@@ -10675,9 +10687,9 @@
   },
   "2026-10": {
    "2026-10": {
-    "2026-10": 1,
+    "2026-10": 2,
     "2026-11": 4,
-    "lost": 3
+    "lost": 2
    },
    "2026-11": {
     "2026-11": 4,
@@ -12394,7 +12406,7 @@
    "vendor": {
     "appts": 1,
     "deals": 1,
-    "mtgs": 0,
+    "mtgs": 1,
     "props": 0,
     "wons": 0,
     "wonamt": 0
@@ -12702,6 +12714,24 @@
     "deals": 3,
     "mtgs": 0,
     "props": 0,
+    "wons": 0,
+    "wonamt": 0
+   },
+   "inhouse": {
+    "appts": 0,
+    "deals": 0,
+    "mtgs": 0,
+    "props": 0,
+    "wons": 0,
+    "wonamt": 0
+   }
+  },
+  "2026-12-03": {
+   "vendor": {
+    "appts": 0,
+    "deals": 0,
+    "mtgs": 0,
+    "props": 1,
     "wons": 0,
     "wonamt": 0
    },
@@ -39176,8 +39206,8 @@
     "leads": 166,
     "cost": 0,
     "appts": 8,
-    "mtgs": 6,
-    "props": 6,
+    "mtgs": 7,
+    "props": 7,
     "deals": 8,
     "won": 0,
     "won_amount": 0,
@@ -41824,8 +41854,8 @@
     "called": 7,
     "cappt": 0,
     "handled": 7,
-    "done": 1,
-    "wip": 6,
+    "done": 2,
+    "wip": 5,
     "backlog": 0,
     "blnomail": 0,
     "cv": 20
