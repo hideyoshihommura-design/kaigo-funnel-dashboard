@@ -907,6 +907,20 @@ def build(token, sheets_token, channel_map, webinar_cfg, campaign_cfg,
             ) if d
         ]
         mtg_day = min(mtg_days) if mtg_days else None
+        # 実態と違う日付が記録された取引の手動上書き（成約日と同じ仕組み）。
+        # ステージを飛ばしたまま進んだ取引を後から正しいステージへ入れ直すと、
+        # ステージ入り日が「直した日」で記録される。HubSpot側は読み取り専用で
+        # 直せないので、ここで実際に面談した日に戻す。
+        # 元の mtg_day が無い（ステージを通っていない）場合も上書きする。
+        _ovm = deal_overrides.get(str(deal.get("id")))
+        if _ovm and _ovm.get("mtg"):
+            _newm = parse_hs_date(_ovm["mtg"])
+            if _newm and _newm != mtg_day:
+                print(f"[info] 面談実施日を手動上書き: "
+                      f"{p.get('dealname') or deal.get('id')} "
+                      f"{mtg_day} → {_newm}"
+                      f"（{_ovm.get('_reason', '')}）", file=sys.stderr)
+                mtg_day = _newm
         # 面談予約数は取引側の「相談申込ステージ入り日」で数える。
         # コンタクトが紐づいていなくても成立するので先に処理する。
         appt_day = parse_hs_datetime(p.get(f"hs_v2_date_entered_{STAGE_APPT}"))
