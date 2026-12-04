@@ -788,10 +788,20 @@ class Page:
         # 面談率＝面談実施÷着手数、成約率＝成約÷面談実施（1 の成約率と同じ式）。
         keys = ("leads", "called", "appts", "mtgs", "won")
         co = defaultdict(lambda: dict.fromkeys(keys, 0))
-        for day, chs in (self.D.get("direct_day") or {}).items():
-            v = chs.get("caretech", {})
-            for k in keys:
-                co[day[:7]][k] += v.get(k, 0)
+        ct = self.D.get("caretech")
+        if isinstance(ct, dict):
+            # 受託開発資料請求フォームを出した人全員（介護校から来ていた人も含む）。
+            # 月はフォームを出した月。人数で数える（fetch_data.build_caretech）。
+            for m, v in ct.items():
+                for k in keys:
+                    co[m][k] += v.get(k, 0)
+        else:
+            warn("data.json に caretech がありません。CareTech の表は route が "
+                 "受託開発資料請求フォームの人だけで出します（介護校から来ていた人が抜けます）。")
+            for day, chs in (self.D.get("direct_day") or {}).items():
+                v = chs.get("caretech", {})
+                for k in keys:
+                    co[day[:7]][k] += v.get(k, 0)
         # 本番の配信を始めた 2026-11 から。9月のテスト配信と4月の1件は出さない
         # （合計にも入れない）。
         ms = sorted((m for m in set(sp) | {m for m in co if co[m]["leads"]}

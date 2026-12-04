@@ -140,6 +140,17 @@ EXCLUDE_PROP = "kadenjogai"
 LEAD_STAGE_PROP = "ridosuteji"
 LEAD_STAGE_TAISHO = "7. 対象外・失注"
 
+# CareTech（別事業）は「受託開発資料請求フォームを出した人」を全員リードに数える
+# （2026-12-04 ユーザー指示）。介護校側で先に入っていた人も含める。route は
+# 最初に入った経路のままなので、route だけでは拾えない。
+# 送信日は recent_conversion_event_name の履歴から取る（値が変わった日だけ
+# 残るので、同じフォームの再送信は1回に潰れる。数えるのは人なので困らない）。
+CARETECH_FORM = "受託開発資料請求フォーム"
+# この日以降に何かのフォームを出した人だけ履歴を読む。表は 2026-11 から。
+CARETECH_SINCE = dt.date(2026, 11, 1)
+# 履歴付きの batch read は1回の件数を絞る。
+HISTORY_BATCH = 50
+
 KNOWN_NOT_CONNECTED_PREFIX = {
     "73a0d17f", "b2cf5968", "a4c4c377", "dd9628ed", "9d9162e7",
     "6590e4e2", "17b47fee", "980c20eb", "97db3e14", "c8088d85", "82438db7",
@@ -337,6 +348,63 @@ def fetch_contacts(token):
     rows = hs_search_all(token, "contacts", groups, props)
     print(f"[info] contacts(route有): {len(rows)}件", file=sys.stderr)
     return rows
+
+
+def fetch_caretech_submitters(token, since):
+    """受託開発資料請求フォームを出した人 → 最初に出した日（JST）."""
+    since_ms = int(dt.datetime(since.year, since.month, since.day,
+                               tzinfo=JST).timestamp() * 1000)
+    groups = [{"filters": [{"propertyName": "recent_conversion_date",
+                            "operator": "GTE", "value": str(since_ms)}]}]
+    ids = [str(r["id"]) for r in
+           hs_search_all(token, "contacts", groups, ["hs_object_id"])]
+    url = f"{HUBSPOT_API}/crm/v3/objects/contacts/batch/read"
+    out = {}
+    for i in range(0, len(ids), HISTORY_BATCH):
+        payload = {"inputs": [{"id": x} for x in ids[i:i + HISTORY_BATCH]],
+                   "properties": ["hs_object_id"],
+                   "propertiesWithHistory": ["recent_conversion_event_name"]}
+        data = http_json(url, token, "POST", payload)
+        for r in data.get("results", []):
+            hist = ((r.get("propertiesWithHistory") or {})
+                    .get("recent_conversion_event_name") or [])
+            days = [parse_hs_datetime(h.get("timestamp")) for h in hist
+                    if CARETECH_FORM in (h.get("value") or "")]
+            days = [d for d in days if d]
+            if days:
+                out[str(r["id"])] = min(days)
+    print(f"[info] CareTech フォーム送信者: {len(out)}人"
+          f"（{since} 以降に何かのフォームを出した {len(ids)}人を確認）",
+          file=sys.stderr)
+    return out
+
+
+def build_caretech(ct_sub, cinfo, calls_of_contact, deal_ev_of_contact):
+    """CareTech の月別（フォーム送信月）: リード・着手・予約・実施・成約（人数）.
+
+    介護校側から来ていた人の、送信より前の架電・取引は介護校のものなので
+    数えない。**送信日以降**のものだけを CareTech の動きとみなす。
+    ct_sub が None（取得失敗）なら None を返し、表示側が旧集計に戻す。
+    """
+    if ct_sub is None:
+        return None
+    sub = dict(ct_sub)
+    # 履歴の窓（CARETECH_SINCE 以降に何か出した人）から漏れた CareTech route の人。
+    for cid, info in cinfo.items():
+        if info["channel"] == "caretech" and cid not in sub:
+            sub[cid] = info["date"]
+    out = {}
+    for cid, day in sub.items():
+        row = out.setdefault(day.strftime("%Y-%m"), {
+            "leads": 0, "called": 0, "appts": 0, "mtgs": 0, "won": 0})
+        row["leads"] += 1
+        if any(ts >= day for ts, _ in calls_of_contact.get(cid, [])):
+            row["called"] += 1
+        evs = [e for e in deal_ev_of_contact.get(cid, []) if e[0] and e[0] >= day]
+        row["appts"] += 1 if evs else 0
+        row["mtgs"] += 1 if any(e[1] for e in evs) else 0
+        row["won"] += 1 if any(e[2] for e in evs) else 0
+    return {m: out[m] for m in sorted(out)}
 
 
 def fetch_deals(token):
@@ -744,6 +812,13 @@ def build(token, sheets_token, channel_map, webinar_cfg, campaign_cfg,
     weekset = set(week_starts)
 
     contacts = fetch_contacts(token)
+    try:
+        ct_sub = fetch_caretech_submitters(token, CARETECH_SINCE)
+    except RuntimeError as e:
+        # 取れなかったら CareTech の表だけ route ベースの旧集計に戻す
+        # （build_dashboard.py が警告を出す）。黙って0にはしない。
+        warn(f"CareTech フォーム送信者を取得できませんでした: {e}")
+        ct_sub = None
     deals = fetch_deals(token)
     calls = fetch_calls(token, end_date)
 
@@ -896,6 +971,7 @@ def build(token, sheets_token, channel_map, webinar_cfg, campaign_cfg,
     # コールの記録漏れ・発信着信欄の空白でそのまま結果が狂う（実際に狂った）。
     # 集計期間の頭（PERIOD_START）から出す。
     is_attr = {}
+    deal_ev_of_contact = {}
     attr_pending = []
     unknown_creators = {}
 
@@ -1044,6 +1120,11 @@ def build(token, sheets_token, channel_map, webinar_cfg, campaign_cfg,
                          ("props", prop_day),
                          ("wons", won_day if won else None)),
             })
+
+        # CareTech の表用。紐づく全コンタクトに積む（既存の人の取引も拾うため）。
+        for a in assoc:
+            deal_ev_of_contact.setdefault(str(a.get("id")), []).append(
+                (appt_day, mtg_day, won))
 
         for a in assoc:
             acid = str(a.get("id"))
@@ -1406,6 +1487,8 @@ def build(token, sheets_token, channel_map, webinar_cfg, campaign_cfg,
     # 分母は「発信の架電をしたユニークコンタクト数」。コール件数ではない。
     # 分子は「そのコンタクトの面談予約のうち、初回架電日以降に立ったもの」。
     # アポ成立後の追客架電を数えないために日付条件が要る。
+    caretech = build_caretech(ct_sub, cinfo, calls_of_contact, deal_ev_of_contact)
+
     appt_days_of_contact = {}
     for deal in deals:
         p = deal.get("properties") or {}
@@ -1573,6 +1656,7 @@ def build(token, sheets_token, channel_map, webinar_cfg, campaign_cfg,
         "fs": fs_days,
         "chain": {g: {a: {m: chain[g][a][m] for m in sorted(chain[g][a])}
                       for a in sorted(chain[g])} for g in sorted(chain)},
+        "caretech": caretech,
         "mtg_chain": {m: {k: mtg_chain[m][k] for k in sorted(mtg_chain[m])}
                       for m in sorted(mtg_chain)},
         "is_attr": {k: is_attr[k] for k in sorted(is_attr)},
