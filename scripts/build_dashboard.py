@@ -87,6 +87,9 @@ FLOW_WINDOW_DAYS = 30
 # 予約も全期間で20件ほどで全部決着済み。
 CHAIN_FROM = "2026-04"
 
+# CareTech の折りたたみはこの月から（2026-12-04 ユーザー指示「11月の分からでいい」）。
+CARETECH_FROM = "2026-11"
+
 # 日次架電グラフの窓。90日あれば四半期ぶんの稼働が1日単位で残る。
 DAILY_WINDOW_DAYS = 90
 WD_JA = ["月", "火", "水", "木", "金", "土", "日"]
@@ -789,7 +792,10 @@ class Page:
             v = chs.get("caretech", {})
             for k in keys:
                 co[day[:7]][k] += v.get(k, 0)
-        ms = sorted(set(sp) | {m for m in co if co[m]["leads"]}, reverse=True)
+        # 本番の配信を始めた 2026-11 から。9月のテスト配信と4月の1件は出さない
+        # （合計にも入れない）。
+        ms = sorted((m for m in set(sp) | {m for m in co if co[m]["leads"]}
+                     if m >= CARETECH_FROM), reverse=True)
         head = [("獲得月", "l"), ("広告費", ""), ("CV", ""), ("CPL", "a"), ("リード", ""),
                 ("着手数", ""), ("面談予約", ""), ("面談実施", ""), ("面談率", "a"),
                 ("成約", ""), ("成約率", "a")]
@@ -801,7 +807,7 @@ class Page:
 
         rows = [row(self.ml(m), sp[m], cv[m], co[m]) for m in ms]
         tot = {k: sum(co[m][k] for m in ms) for k in keys}
-        total = row("合計", sum(sp.values()), sum(cv.values()), tot)
+        total = row("合計", sum(sp[m] for m in ms), sum(cv[m] for m in ms), tot)
         return tbl(head, rows, total_row=total)
 
     # ======================================================================
