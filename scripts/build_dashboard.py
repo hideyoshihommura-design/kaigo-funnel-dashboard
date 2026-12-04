@@ -780,17 +780,29 @@ class Page:
             if v:
                 sp[day[:7]] += v.get("spend", 0)
                 cv[day[:7]] += v.get("cv", 0)
-        ld, ap = defaultdict(int), defaultdict(int)
+        # リードから後ろはコホート軸（そのリードを獲得した月に載せる）。
+        # 率の分子と分母が同じ集団になるのはこの軸だけ。
+        # 面談率＝面談実施÷着手数、成約率＝成約÷面談実施（1 の成約率と同じ式）。
+        keys = ("leads", "called", "appts", "mtgs", "won")
+        co = defaultdict(lambda: dict.fromkeys(keys, 0))
         for day, chs in (self.D.get("direct_day") or {}).items():
             v = chs.get("caretech", {})
-            ld[day[:7]] += v.get("leads", 0)
-            ap[day[:7]] += v.get("appts", 0)
-        ms = sorted(set(sp) | {m for m in ld if ld[m]}, reverse=True)
-        head = [("月", "l"), ("広告費", ""), ("CV", ""), ("CPL", "a"), ("リード", ""),
-                ("面談予約", "")]
-        rows = [(self.ml(m), yen(sp[m]), n(cv[m]), yen(safe_div(sp[m], cv[m]) or 0),
-                 n(ld[m]), n(ap[m])) for m in ms]
-        return tbl(head, rows)
+            for k in keys:
+                co[day[:7]][k] += v.get(k, 0)
+        ms = sorted(set(sp) | {m for m in co if co[m]["leads"]}, reverse=True)
+        head = [("獲得月", "l"), ("広告費", ""), ("CV", ""), ("CPL", "a"), ("リード", ""),
+                ("着手数", ""), ("面談予約", ""), ("面談実施", ""), ("面談率", "a"),
+                ("成約", ""), ("成約率", "a")]
+
+        def row(label, s, c, v):
+            return (label, yen(s), n(c), yen(safe_div(s, c) or 0), n(v["leads"]),
+                    n(v["called"]), n(v["appts"]), n(v["mtgs"]),
+                    pct(v["mtgs"], v["called"]), n(v["won"]), pct(v["won"], v["mtgs"]))
+
+        rows = [row(self.ml(m), sp[m], cv[m], co[m]) for m in ms]
+        tot = {k: sum(co[m][k] for m in ms) for k in keys}
+        total = row("合計", sum(sp.values()), sum(cv.values()), tot)
+        return tbl(head, rows, total_row=total)
 
     # ======================================================================
     # 5 事業全体の累計
@@ -1048,7 +1060,7 @@ def render(data):
 {fold("f-calls", "架電", "日次の架電・業者の月別と週次・1件あたりの費用", calls_body)}
 {fold("f-stock", "残リード", f"いつ取ったリードが残っているか（合計 {back:,}件）", P.dig_stock())}
 {fold("f-won", "成約", "月ごとの成約件数・金額・平均単価", P.dig_won())}
-{fold("f-caretech", "CareTech（別事業）", "受託開発の資料請求", P.dig_caretech())}
+{fold("f-caretech", "CareTech（別事業）", "受託開発の資料請求・着手数・面談率・成約率", P.dig_caretech())}
 
 <h2><span class="num">5</span>事業全体の累計</h2>
 <div class="q">全期間（{P.ml(PERIOD_FROM)}〜）。代理店はここだけに出す</div>
