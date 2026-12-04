@@ -407,6 +407,31 @@ def build_caretech(ct_sub, cinfo, calls_of_contact, deal_ev_of_contact):
     return {m: out[m] for m in sorted(out)}
 
 
+CARETECH_MANUAL_PATH = "config/caretech_manual.json"
+
+
+def apply_caretech_manual(caretech, path):
+    """CareTech の表に手で足すリード（コンタクトが消えたフォーム送信など）.
+
+    足したものは集計ログに出す。caretech が None（取得失敗）のときは足さない
+    （旧集計に戻っているので、足すと二重の基準が混ざる）。
+    """
+    if caretech is None or not os.path.exists(path):
+        return caretech
+    with open(path, encoding="utf-8") as f:
+        entries = json.load(f).get("entries") or []
+    out = {m: dict(v) for m, v in caretech.items()}
+    for e in entries:
+        row = out.setdefault(e["month"], {
+            "leads": 0, "called": 0, "appts": 0, "mtgs": 0, "won": 0})
+        row["leads"] += 1
+        for k in ("called", "appts", "mtgs", "won"):
+            row[k] += 1 if e.get(k) else 0
+        print(f"[info] CareTech に手で追加: {e['month']} 送信 {e.get('submission_id')}"
+              f"（{e.get('_reason', '')}）", file=sys.stderr)
+    return {m: out[m] for m in sorted(out)}
+
+
 def fetch_deals(token):
     """介護校パイプラインの取引を、紐づくコンタクトIDごと取る.
 
@@ -1809,6 +1834,8 @@ def main():
                  campaign_cfg, vendor_ids, end_date, deal_overrides)
 
     data["vendor_fee"] = vendor_fee
+    data["caretech"] = apply_caretech_manual(data.get("caretech"),
+                                             CARETECH_MANUAL_PATH)
 
     if not sanity_check(data, previous):
         sys.exit(2)
