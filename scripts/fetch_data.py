@@ -132,6 +132,14 @@ MAIL_PROPS = ("email", "hs_email_optout", "hs_email_hard_bounce_reason_enum")
 # 足すと架電→商談の分母が濁り、架電チームの成績が実際より悪く出る）。
 EXCLUDE_PROP = "kadenjogai"
 
+# リードステージ（業者が付けている）。まだ架電していないのにこれが付いた人は
+# 「見込みがない」と業者が判断した人（展示会の出展者・メーカー・海外など）。
+# 未消化残高から外し、taisho として別に数える（2026-12-04）。
+# 架電した人に付いている場合は「失注」の意味なので、ここでは見ない
+# （架電済みは最初から残高に入らない）。
+LEAD_STAGE_PROP = "ridosuteji"
+LEAD_STAGE_TAISHO = "7. 対象外・失注"
+
 KNOWN_NOT_CONNECTED_PREFIX = {
     "73a0d17f", "b2cf5968", "a4c4c377", "dd9628ed", "9d9162e7",
     "6590e4e2", "17b47fee", "980c20eb", "97db3e14", "c8088d85", "82438db7",
@@ -325,7 +333,7 @@ def fetch_contacts(token):
     # 外すのに使う。1つでも埋まっていれば架電可能とみなす。
     # 代表番号(検索)＝会社の代表番号なので、本人の番号が無くてもかけられる。
     props = ["hs_object_id", "route", "createdate", "kakutokubishokaicvbi",
-             *PHONE_PROPS, *MAIL_PROPS, EXCLUDE_PROP]
+             *PHONE_PROPS, *MAIL_PROPS, EXCLUDE_PROP, LEAD_STAGE_PROP]
     rows = hs_search_all(token, "contacts", groups, props)
     print(f"[info] contacts(route有): {len(rows)}件", file=sys.stderr)
     return rows
@@ -765,6 +773,7 @@ def build(token, sheets_token, channel_map, webinar_cfg, campaign_cfg,
                          or "").strip())
             ),
             "excluded": str(p.get(EXCLUDE_PROP) or "").lower() == "true",
+            "taisho": (p.get(LEAD_STAGE_PROP) or "").strip() == LEAD_STAGE_TAISHO,
         }
     if unknown_routes:
         warn(
@@ -798,14 +807,16 @@ def build(token, sheets_token, channel_map, webinar_cfg, campaign_cfg,
         w: {k: {"leads": 0, "cost": 0, "appts": 0, "mtgs": 0, "props": 0,
                 "deals": 0, "won": 0, "won_amount": 0,
                 "called": 0, "cappt": 0, "handled": 0,
-                "done": 0, "wip": 0, "backlog": 0, "blnomail": 0}
+                "done": 0, "wip": 0, "backlog": 0, "blnomail": 0,
+                "taisho": 0}
             for k in CHANNELS}
         for w in week_starts
     }
     agency = {
         w: {"leads": 0, "appts": 0, "deals": 0, "won": 0, "won_amount": 0,
             "called": 0, "cappt": 0, "handled": 0,
-                "done": 0, "wip": 0, "backlog": 0, "blnomail": 0}
+                "done": 0, "wip": 0, "backlog": 0, "blnomail": 0,
+                "taisho": 0}
         for w in week_starts
     }
 
@@ -819,7 +830,8 @@ def build(token, sheets_token, channel_map, webinar_cfg, campaign_cfg,
             k: {"leads": 0, "cost": 0, "appts": 0, "mtgs": 0, "props": 0,
                 "deals": 0, "won": 0, "won_amount": 0,
                 "called": 0, "cappt": 0, "handled": 0,
-                "done": 0, "wip": 0, "backlog": 0, "blnomail": 0}
+                "done": 0, "wip": 0, "backlog": 0, "blnomail": 0,
+                "taisho": 0}
             for k in CHANNELS})
 
     def dday_agency(d):
@@ -827,7 +839,8 @@ def build(token, sheets_token, channel_map, webinar_cfg, campaign_cfg,
             d.isoformat(),
             {"leads": 0, "appts": 0, "deals": 0, "won": 0, "won_amount": 0,
              "called": 0, "cappt": 0, "handled": 0,
-                "done": 0, "wip": 0, "backlog": 0, "blnomail": 0})
+                "done": 0, "wip": 0, "backlog": 0, "blnomail": 0,
+                "taisho": 0})
 
     # --- リード数
     route_leads_total = {}
@@ -872,6 +885,11 @@ def build(token, sheets_token, channel_map, webinar_cfg, campaign_cfg,
     # mtg_day はあるが相談申込を通っていない14件は appt_day に mtg_day を
     # 充てているので、その行は獲得月→予約→実施が同月に見える。
     chain = {}
+    # --- 面談月 × 成約月（直契約のみ）
+    # mtg_chain[面談した月][成約した月 | "lost" | "pending"] = 件数。
+    # 成約は上と同じく「今も成約ステージにある」ものだけ。成約日は手動上書き後。
+    # 「その月に面談した人が、いつ成約したか（まだか、不成約か）」を出すため。
+    mtg_chain = {}
     # --- 取引作成者別（直契約のみ）
     # 取引は相談申込に入った瞬間に作られるので、作成者＝面談予約を取った人。
     # 架電履歴から「直前にかけたのは誰か」を推定する必要はない。推定に頼ると
@@ -993,6 +1011,15 @@ def build(token, sheets_token, channel_map, webinar_cfg, campaign_cfg,
             if won and won_day:
                 daily_wons[won_day] = daily_wons.get(won_day, 0) + 1
                 daily_wonamt[won_day] = daily_wonamt.get(won_day, 0) + amount
+            if mtg_day:
+                if won and won_day:
+                    _wto = won_day.strftime("%Y-%m")
+                elif p.get("dealstage") == STAGE_LOST:
+                    _wto = "lost"
+                else:
+                    _wto = "pending"
+                _mm = mtg_chain.setdefault(mtg_day.strftime("%Y-%m"), {})
+                _mm[_wto] = _mm.get(_wto, 0) + 1
             # 作成者別の内訳はFS指標と同じ母集団（直契約・route有効・
             # 獲得週が期間内）で数える。揃えないと「業者作成＋社内作成」の
             # 合計が上のFSカードと一致せず、どちらが正しいのか判断できない。
@@ -1438,6 +1465,11 @@ def build(token, sheets_token, channel_map, webinar_cfg, campaign_cfg,
                 slot0 = agency[mon] if ch == "agency" else direct[mon][ch]
                 dslot0 = (dday_agency(d) if ch == "agency"
                           else dday_direct(d)[ch])
+                # 業者が見込みなしと判断した人は残高に入れず、別に数える。
+                if info.get("taisho"):
+                    slot0["taisho"] += 1
+                    dslot0["taisho"] += 1
+                    continue
                 slot0["backlog"] += 1
                 dslot0["backlog"] += 1
                 # 残高のうちメールが届かない人。試算用に持つだけで表示しない。
@@ -1541,6 +1573,8 @@ def build(token, sheets_token, channel_map, webinar_cfg, campaign_cfg,
         "fs": fs_days,
         "chain": {g: {a: {m: chain[g][a][m] for m in sorted(chain[g][a])}
                       for a in sorted(chain[g])} for g in sorted(chain)},
+        "mtg_chain": {m: {k: mtg_chain[m][k] for k in sorted(mtg_chain[m])}
+                      for m in sorted(mtg_chain)},
         "is_attr": {k: is_attr[k] for k in sorted(is_attr)},
         "webinars": webinars_out,
         "adperf": {k: {kk: int(round(vv)) for kk, vv in v.items()}
@@ -1656,10 +1690,15 @@ def main():
     # 切り分けが意味を持たなくなるので、無いことを警告して先へ進む
     # （他のセクションは架電由来と無関係に出せる）。
     vendor_ids = set()
+    vendor_fee = None
     if os.path.exists(args.callers):
         with open(args.callers, encoding="utf-8") as f:
-            vendor_ids = {str(v).strip()
-                          for v in (json.load(f).get("vendor_owner_ids") or [])}
+            _callers = json.load(f)
+        vendor_ids = {str(v).strip()
+                      for v in (_callers.get("vendor_owner_ids") or [])}
+        # 業者の月額。架電1件あたり・予約1件あたりの費用を出すのに使う。
+        # build_dashboard.py は config/ を読まないので data.json 経由で渡す。
+        vendor_fee = _callers.get("monthly_fee_yen")
     if not vendor_ids:
         warn(
             f"{args.callers} に架電業者のアカウントがありません。"
@@ -1684,6 +1723,8 @@ def main():
     sheets_token = google_access_token(sa_json)
     data = build(token, sheets_token, channel_map, webinar_cfg,
                  campaign_cfg, vendor_ids, end_date, deal_overrides)
+
+    data["vendor_fee"] = vendor_fee
 
     if not sanity_check(data, previous):
         sys.exit(2)
