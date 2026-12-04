@@ -3983,12 +3983,12 @@
     "deals": 3,
     "won": 0,
     "won_amount": 0,
-    "called": 5,
+    "called": 6,
     "cappt": 0,
-    "handled": 8,
+    "handled": 9,
     "done": 1,
-    "wip": 4,
-    "backlog": 27,
+    "wip": 5,
+    "backlog": 26,
     "blnomail": 1,
     "taisho": 0,
     "cv": 39
@@ -7305,7 +7305,7 @@
     "taisho": 0
    },
    "web": {
-    "leads": 24,
+    "leads": 25,
     "cost": 89909,
     "appts": 0,
     "mtgs": 0,
@@ -7318,7 +7318,7 @@
     "handled": 3,
     "done": 3,
     "wip": 0,
-    "backlog": 21,
+    "backlog": 22,
     "blnomail": 0,
     "taisho": 0,
     "cv": 31
@@ -7368,12 +7368,12 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 0,
+    "called": 1,
     "cappt": 0,
-    "handled": 0,
+    "handled": 1,
     "done": 0,
-    "wip": 0,
-    "backlog": 2,
+    "wip": 1,
+    "backlog": 1,
     "blnomail": 0,
     "taisho": 0
    },
@@ -10550,12 +10550,12 @@
    "cappts": 2
   },
   "2026-12-04": {
-   "calls": 43,
+   "calls": 45,
    "connected": 15,
    "appts": 0,
    "mtgs": 2,
-   "called": 18,
-   "leads": 5,
+   "called": 20,
+   "leads": 6,
    "vcalls": 43,
    "vconn": 15,
    "vcalled": 18,
@@ -11201,7 +11201,7 @@
   },
   "2026-12": {
    "leads": 2,
-   "called": 0,
+   "called": 2,
    "appts": 0,
    "mtgs": 0,
    "won": 0
@@ -23199,12 +23199,12 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 0,
+    "called": 1,
     "cappt": 0,
-    "handled": 0,
+    "handled": 1,
     "done": 0,
-    "wip": 0,
-    "backlog": 5,
+    "wip": 1,
+    "backlog": 4,
     "blnomail": 0,
     "taisho": 0,
     "cv": 5
@@ -45338,12 +45338,12 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 0,
+    "called": 1,
     "cappt": 0,
-    "handled": 0,
+    "handled": 1,
     "done": 0,
-    "wip": 0,
-    "backlog": 1,
+    "wip": 1,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0
    },
@@ -45386,7 +45386,7 @@
     "taisho": 0
    },
    "web": {
-    "leads": 5,
+    "leads": 6,
     "cost": 5514,
     "appts": 0,
     "mtgs": 0,
@@ -45399,7 +45399,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 5,
+    "backlog": 6,
     "blnomail": 0,
     "taisho": 0,
     "cv": 0
@@ -45923,7 +45923,7 @@
    "appointed": 1
   },
   "2026-11-30": {
-   "called": 79,
+   "called": 81,
    "appointed": 5
   }
  },
