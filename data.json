@@ -7305,8 +7305,8 @@
     "taisho": 0
    },
    "web": {
-    "leads": 29,
-    "cost": 111986,
+    "leads": 34,
+    "cost": 124728,
     "appts": 0,
     "mtgs": 0,
     "props": 0,
@@ -7318,10 +7318,10 @@
     "handled": 3,
     "done": 3,
     "wip": 0,
-    "backlog": 26,
+    "backlog": 31,
     "blnomail": 0,
     "taisho": 0,
-    "cv": 39
+    "cv": 43
    },
    "line": {
     "leads": 0,
@@ -10567,7 +10567,7 @@
    "appts": 0,
    "mtgs": 0,
    "called": 0,
-   "leads": 1,
+   "leads": 6,
    "vcalls": 0,
    "vconn": 0,
    "vcalled": 0,
@@ -13865,10 +13865,10 @@
    "cv": 55
   },
   "2026-11-30": {
-   "spend": 90783,
-   "imp": 42626,
-   "clicks": 816,
-   "cv": 37
+   "spend": 101179,
+   "imp": 48415,
+   "clicks": 955,
+   "cv": 41
   }
  },
  "adperf_day": {
@@ -14989,10 +14989,16 @@
    "cv": 8
   },
   "2026-12-04": {
-   "spend": 23837,
-   "imp": 13829,
-   "clicks": 237,
-   "cv": 8
+   "spend": 27865,
+   "imp": 16432,
+   "clicks": 292,
+   "cv": 11
+  },
+  "2026-12-05": {
+   "spend": 6368,
+   "imp": 3186,
+   "clicks": 84,
+   "cv": 1
   }
  },
  "ad_day": {
@@ -17954,8 +17960,8 @@
   },
   "2026-12-03": {
    "Meta/あおぞらTech": {
-    "spend": 5754,
-    "imp": 1036,
+    "spend": 5781,
+    "imp": 1041,
     "clicks": 43,
     "cv": 2
    },
@@ -17968,16 +17974,24 @@
   },
   "2026-12-04": {
    "Meta/あおぞらTech": {
-    "spend": 1417,
-    "imp": 222,
-    "clicks": 8,
+    "spend": 3736,
+    "imp": 598,
+    "clicks": 24,
     "cv": 0
    },
    "Meta/ウェビナー": {
-    "spend": 23837,
-    "imp": 13829,
-    "clicks": 237,
-    "cv": 8
+    "spend": 27865,
+    "imp": 16432,
+    "clicks": 292,
+    "cv": 11
+   }
+  },
+  "2026-12-05": {
+   "Meta/ウェビナー": {
+    "spend": 6368,
+    "imp": 3186,
+    "clicks": 84,
+    "cv": 1
    }
   }
  },
@@ -45294,7 +45308,7 @@
    },
    "web": {
     "leads": 8,
-    "cost": 28513,
+    "cost": 28540,
     "appts": 0,
     "mtgs": 0,
     "props": 0,
@@ -45405,7 +45419,7 @@
    },
    "web": {
     "leads": 9,
-    "cost": 25254,
+    "cost": 31601,
     "appts": 0,
     "mtgs": 0,
     "props": 0,
@@ -45420,7 +45434,7 @@
     "backlog": 9,
     "blnomail": 0,
     "taisho": 0,
-    "cv": 8
+    "cv": 11
    },
    "line": {
     "leads": 0,
@@ -45515,8 +45529,8 @@
     "taisho": 0
    },
    "web": {
-    "leads": 1,
-    "cost": 0,
+    "leads": 6,
+    "cost": 6368,
     "appts": 0,
     "mtgs": 0,
     "props": 0,
@@ -45528,9 +45542,10 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 1,
+    "backlog": 6,
     "blnomail": 0,
-    "taisho": 0
+    "taisho": 0,
+    "cv": 1
    },
    "line": {
     "leads": 0,
