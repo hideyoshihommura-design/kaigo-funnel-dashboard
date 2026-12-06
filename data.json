@@ -7305,7 +7305,7 @@
     "taisho": 0
    },
    "web": {
-    "leads": 37,
+    "leads": 41,
     "cost": 154972,
     "appts": 0,
     "mtgs": 0,
@@ -7318,7 +7318,7 @@
     "handled": 3,
     "done": 3,
     "wip": 0,
-    "backlog": 34,
+    "backlog": 38,
     "blnomail": 0,
     "taisho": 0,
     "cv": 48
@@ -10568,6 +10568,18 @@
    "mtgs": 0,
    "called": 0,
    "leads": 9,
+   "vcalls": 0,
+   "vconn": 0,
+   "vcalled": 0,
+   "cappts": 0
+  },
+  "2026-12-06": {
+   "calls": 0,
+   "connected": 0,
+   "appts": 0,
+   "mtgs": 0,
+   "called": 0,
+   "leads": 4,
    "vcalls": 0,
    "vconn": 0,
    "vcalled": 0,
@@ -45660,7 +45672,7 @@
     "taisho": 0
    },
    "web": {
-    "leads": 0,
+    "leads": 4,
     "cost": 3843,
     "appts": 0,
     "mtgs": 0,
@@ -45673,7 +45685,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 0,
+    "backlog": 4,
     "blnomail": 0,
     "taisho": 0,
     "cv": 0
