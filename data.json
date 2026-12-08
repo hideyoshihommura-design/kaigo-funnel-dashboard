@@ -1,6 +1,6 @@
 {
  "title": "ホリエモンAI学校 介護校 ファネルダッシュボード",
- "generated_at": "2026-12-08",
+ "generated_at": "2026-12-09",
  "week_starts": [
   "2025-09-01",
   "2025-09-08",
@@ -7417,7 +7417,7 @@
     "taisho": 0
    },
    "web": {
-    "leads": 7,
+    "leads": 12,
     "cost": 37720,
     "appts": 0,
     "mtgs": 0,
@@ -7430,7 +7430,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 7,
+    "backlog": 12,
     "blnomail": 0,
     "taisho": 0,
     "cv": 9
@@ -10730,7 +10730,7 @@
    "appts": 1,
    "mtgs": 0,
    "called": 0,
-   "leads": 4,
+   "leads": 9,
    "vcalls": 21,
    "vconn": 8,
    "vcalled": 0,
@@ -46121,7 +46121,7 @@
     "taisho": 0
    },
    "web": {
-    "leads": 4,
+    "leads": 9,
     "cost": 13865,
     "appts": 0,
     "mtgs": 0,
@@ -46134,7 +46134,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 4,
+    "backlog": 9,
     "blnomail": 0,
     "taisho": 0,
     "cv": 4
