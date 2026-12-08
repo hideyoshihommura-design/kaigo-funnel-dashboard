@@ -5974,18 +5974,18 @@
     "taisho": 0
    },
    "web": {
-    "leads": 32,
+    "leads": 33,
     "cost": 90014,
-    "appts": 4,
-    "mtgs": 4,
-    "props": 3,
-    "deals": 4,
-    "won": 0,
-    "won_amount": 0,
-    "called": 30,
-    "cappt": 4,
-    "handled": 30,
-    "done": 26,
+    "appts": 5,
+    "mtgs": 5,
+    "props": 4,
+    "deals": 5,
+    "won": 1,
+    "won_amount": 943250,
+    "called": 31,
+    "cappt": 5,
+    "handled": 31,
+    "done": 27,
     "wip": 4,
     "backlog": 2,
     "blnomail": 1,
@@ -7417,7 +7417,7 @@
     "taisho": 0
    },
    "web": {
-    "leads": 6,
+    "leads": 7,
     "cost": 37720,
     "appts": 0,
     "mtgs": 0,
@@ -7430,7 +7430,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 6,
+    "backlog": 7,
     "blnomail": 0,
     "taisho": 0,
     "cv": 9
@@ -9722,7 +9722,7 @@
    "appts": 0,
    "mtgs": 0,
    "called": 37,
-   "leads": 4,
+   "leads": 5,
    "vcalls": 43,
    "vconn": 2,
    "vcalled": 37,
@@ -9798,7 +9798,7 @@
    "vcalls": 59,
    "vconn": 8,
    "vcalled": 39,
-   "cappts": 0
+   "cappts": 1
   },
   "2026-09-15": {
    "calls": 7,
@@ -9948,7 +9948,7 @@
    "calls": 48,
    "connected": 14,
    "appts": 2,
-   "mtgs": 3,
+   "mtgs": 4,
    "called": 8,
    "leads": 5,
    "vcalls": 48,
@@ -10730,7 +10730,7 @@
    "appts": 1,
    "mtgs": 0,
    "called": 0,
-   "leads": 3,
+   "leads": 4,
    "vcalls": 21,
    "vconn": 8,
    "vcalled": 0,
@@ -11057,8 +11057,8 @@
    "wonamt": 0
   },
   "2026-09-28": {
-   "mtgs": 3,
-   "props": 3,
+   "mtgs": 4,
+   "props": 4,
    "wons": 0,
    "wonamt": 0
   },
@@ -11191,8 +11191,8 @@
   "2026-12-07": {
    "mtgs": 2,
    "props": 2,
-   "wons": 1,
-   "wonamt": 511500
+   "wons": 2,
+   "wonamt": 1454750
   }
  },
  "chain": {
@@ -11336,7 +11336,7 @@
   },
   "2026-09": {
    "2026-09": {
-    "2026-09": 4,
+    "2026-09": 5,
     "2026-10": 1
    },
    "2026-10": {
@@ -11425,6 +11425,7 @@
    "pending": 1
   },
   "2026-09": {
+   "2026-12": 1,
    "lost": 11,
    "pending": 5
   },
@@ -12668,8 +12669,8 @@
   },
   "2026-09-14": {
    "vendor": {
-    "appts": 1,
-    "deals": 1,
+    "appts": 2,
+    "deals": 2,
     "mtgs": 1,
     "props": 1,
     "wons": 0,
@@ -12796,8 +12797,8 @@
    "vendor": {
     "appts": 2,
     "deals": 2,
-    "mtgs": 3,
-    "props": 3,
+    "mtgs": 4,
+    "props": 4,
     "wons": 0,
     "wonamt": 0
    },
@@ -13482,8 +13483,8 @@
     "deals": 2,
     "mtgs": 2,
     "props": 2,
-    "wons": 0,
-    "wonamt": 0
+    "wons": 1,
+    "wonamt": 943250
    },
    "inhouse": {
     "appts": 0,
@@ -13749,10 +13750,10 @@
    "cv_manual": false,
    "imp": 56032,
    "clicks": 1083,
-   "leads": 46,
-   "deals": 4,
-   "won": 0,
-   "won_amount": 0
+   "leads": 47,
+   "deals": 5,
+   "won": 1,
+   "won_amount": 943250
   },
   {
    "name": "第13回 送迎表",
@@ -37578,18 +37579,18 @@
     "taisho": 0
    },
    "web": {
-    "leads": 4,
+    "leads": 5,
     "cost": 12958,
-    "appts": 1,
-    "mtgs": 1,
-    "props": 1,
-    "deals": 1,
-    "won": 0,
-    "won_amount": 0,
-    "called": 4,
-    "cappt": 1,
-    "handled": 4,
-    "done": 4,
+    "appts": 2,
+    "mtgs": 2,
+    "props": 2,
+    "deals": 2,
+    "won": 1,
+    "won_amount": 943250,
+    "called": 5,
+    "cappt": 2,
+    "handled": 5,
+    "done": 5,
     "wip": 0,
     "backlog": 0,
     "blnomail": 0,
@@ -46120,7 +46121,7 @@
     "taisho": 0
    },
    "web": {
-    "leads": 3,
+    "leads": 4,
     "cost": 13865,
     "appts": 0,
     "mtgs": 0,
@@ -46133,7 +46134,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 3,
+    "backlog": 4,
     "blnomail": 0,
     "taisho": 0,
     "cv": 4
