@@ -902,7 +902,7 @@ def build(token, sheets_token, channel_map, webinar_cfg, campaign_cfg,
     # 足すと KeyError で落ちる。build_dashboard.py の CHANNELS とも同じ並びに
     # する（表の行順とグラフの積み上げ順がこれで決まる）。
     # 「その他」は受け皿なので必ず最後に置く。
-    CHANNELS = ["event", "web", "line", "referral", "caretech", "other"]
+    CHANNELS = ["event", "web", "line", "referral", "caretech", "honbu", "other"]
     direct = {
         w: {k: {"leads": 0, "cost": 0, "appts": 0, "mtgs": 0, "props": 0,
                 "deals": 0, "won": 0, "won_amount": 0,
@@ -985,6 +985,11 @@ def build(token, sheets_token, channel_map, webinar_cfg, campaign_cfg,
     # mtg_day はあるが相談申込を通っていない14件は appt_day に mtg_day を
     # 充てているので、その行は獲得月→予約→実施が同月に見える。
     chain = {}
+    # 上の chain のうち本部リスト（channel == "honbu"）の分だけ。
+    # chain_honbu[獲得月][予約月][実施月 | "pending" | "lost"] = 件数（chain と同じ形）。
+    # ①の表で本部リストを獲得月の行から外し、1行にまとめて出すために使う
+    # （314件が 2026-12-07 に一括登録され、獲得月が全部12月になるため）。
+    chain_honbu = {}
     # --- 面談月 × 成約月（直契約のみ）
     # mtg_chain[面談した月][成約した月 | "lost" | "pending"] = 件数。
     # 成約は上と同じく「今も成約ステージにある」ものだけ。成約日は手動上書き後。
@@ -1090,6 +1095,9 @@ def build(token, sheets_token, channel_map, webinar_cfg, campaign_cfg,
                 _gm = info["date"].strftime("%Y-%m")
                 chain.setdefault(_gm, {}).setdefault(_am, {})
                 chain[_gm][_am][_to] = chain[_gm][_am].get(_to, 0) + 1
+                if ch == "honbu":
+                    _hb = chain_honbu.setdefault(_gm, {}).setdefault(_am, {})
+                    _hb[_to] = _hb.get(_to, 0) + 1
             prop_day = parse_hs_datetime(p.get("hs_v2_date_entered_qualifiedtobuy"))
             if prop_day:
                 daily_props[prop_day] = daily_props.get(prop_day, 0) + 1
@@ -1681,6 +1689,9 @@ def build(token, sheets_token, channel_map, webinar_cfg, campaign_cfg,
         "fs": fs_days,
         "chain": {g: {a: {m: chain[g][a][m] for m in sorted(chain[g][a])}
                       for a in sorted(chain[g])} for g in sorted(chain)},
+        "chain_honbu": {g: {a: dict(sorted(chain_honbu[g][a].items()))
+                            for a in sorted(chain_honbu[g])}
+                        for g in sorted(chain_honbu)},
         "caretech": caretech,
         "mtg_chain": {m: {k: mtg_chain[m][k] for k in sorted(mtg_chain[m])}
                       for m in sorted(mtg_chain)},

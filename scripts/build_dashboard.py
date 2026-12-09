@@ -44,9 +44,17 @@ CHANNELS = [
     ("referral", "紹介"),
     # ACG CareTech研究所（受託開発）。介護校とは別事業。
     ("caretech", "CareTech"),
+    # 本部から一括でもらった架電リスト（2026-12-07 に314件）。
+    ("honbu", "本部リスト"),
     ("other", "その他"),
 ]
 CHANNEL_KEYS = [k for k, _ in CHANNELS]
+# 本部リストは「取ったリード」ではないので、リード獲得（目標300と比べる行）・
+# 全体CPLの分母には入れない。架電・予約・面談・成約・残りには入れる。
+# ①の表では獲得月の行から外して1行にまとめる（獲得月が全部12月になるため）。
+LIST_CH = "honbu"
+# 古い data.json には無いチャネル。無ければ0件として扱う。
+OPTIONAL_CHANNELS = {LIST_CH}
 
 # 取引作成者別の内訳（data.json の is_attr）。検査で使う。
 ATTR_BUCKETS = [("vendor", "架電業者"), ("inhouse", "社内")]
@@ -154,10 +162,12 @@ def validate(data):
         missing = set(CHANNEL_KEYS) - set(row)
         if extra:
             fail(f"direct[{w}] に未知のチャネルキー: {sorted(extra)}")
-        if missing:
+        if missing - OPTIONAL_CHANNELS:
             fail(f"direct[{w}] にチャネルキーが不足: {sorted(missing)}")
 
         for ch in CHANNEL_KEYS:
+            if ch not in row:
+                continue
             cell = row[ch]
             for f in ("leads", "deals", "won"):
                 v = cell.get(f)
@@ -382,7 +392,8 @@ class Page:
         D = self.D
         K = defaultdict(lambda: defaultdict(float))
         for day, chs in (D.get("direct_day") or {}).items():
-            K[day[:7]]["leads"] += sum(v.get("leads", 0) for v in chs.values())
+            K[day[:7]]["leads"] += sum(v.get("leads", 0) for c, v in chs.items()
+                                       if c != LIST_CH)
         cats = D.get("ad_campaigns") or {}
         webinar = {c for c, kind in cats.items() if kind == "webinar"}
         if not cats:
@@ -417,6 +428,16 @@ class Page:
                     co[day[:7]][f] += v.get(f, 0)
                     ch[day[:7]][c][f] += v.get(f, 0)
         self.co, self.co_ch = co, ch
+        # 本部リストを除いた獲得月の集計（①の月の行）と、本部リストだけの合計（①の1行）。
+        self.co_x = defaultdict(lambda: defaultdict(int))
+        self.co_list = defaultdict(int)
+        for m, chs in ch.items():
+            for c, v in chs.items():
+                for f, x in v.items():
+                    if c == LIST_CH:
+                        self.co_list[f] += x
+                    else:
+                        self.co_x[m][f] += x
         self.has_taisho = any("taisho" in v for chs in
                               (self.D.get("direct_day") or {}).values()
                               for v in chs.values())
@@ -565,8 +586,9 @@ class Page:
     def old_label(self):
         return f"{self.ml(PERIOD_FROM)}〜{self.ml(prev_m(CHAIN_FROM))}"
 
-    def _matrix(self, agg, head, metrics, group):
-        """行＝月、左に件数の列、右に月の列。agg[行の月] = {列の月|lost|pending: 件数}."""
+    def _matrix(self, agg, head, metrics, group, extra=None):
+        """行＝月、左に件数の列、右に月の列。agg[行の月] = {列の月|lost|pending: 件数}.
+        extra=(見出し, 件数の列, {列の月: 件数}) は月の行の下に1行足す（合計にも入る）。"""
         rows, tot, old = [], None, None
         tm, om = defaultdict(int), defaultdict(int)
         for m in sorted(agg, reverse=True):
@@ -586,6 +608,12 @@ class Page:
             rows.append((self.ml(m), *[n(x) for x in r], *self.mcells(mo, m)))
         if old is not None:
             rows.append((self.old_label(), *[n(x) for x in old], *self.mcells(om)))
+        if extra is not None:
+            lab, r, mo = extra
+            tot = r if tot is None else [x + y for x, y in zip(tot, r)]
+            for k, v in mo.items():
+                tm[k] += v
+            rows.append((lab, *[n(x) for x in r], *self.mcells(mo)))
         if tot is None:
             return ""
         return tbl(head + self.mhead(), rows,
@@ -593,20 +621,32 @@ class Page:
 
     def sec_chain1(self):
         # 獲得月 → 予約月。リード・架電・面談・成約・残りもすべて獲得月（コホート）。
+        # 本部リストは獲得月の行から外して、下に1行でまとめる。
         chain = self.D.get("chain") or {}
+        hb = self.D.get("chain_honbu") or {}
+        hb_am = defaultdict(int)
         agg = {}
-        months = set(chain) | {m for m, v in self.co.items() if v["leads"]}
+        months = set(chain) | {m for m, v in self.co_x.items() if v["leads"]}
         for gm in months:
-            agg[gm] = {a: sum(o.values()) for a, o in chain.get(gm, {}).items()}
+            row = {a: sum(o.values()) for a, o in chain.get(gm, {}).items()}
+            for a, o in hb.get(gm, {}).items():
+                row[a] = row.get(a, 0) - sum(o.values())
+                hb_am[a] += sum(o.values())
+            agg[gm] = row
+
+        def cols(c, appts):
+            return [c["leads"], c["called"], appts, c["mtgs"], c["won"],
+                    c["backlog"], c["taisho"]]
 
         def metrics(gm, a):
-            c = self.co[gm]
-            return [c["leads"], c["called"], sum(a.values()), c["mtgs"], c["won"],
-                    c["backlog"], c["taisho"]]
+            return cols(self.co_x[gm], sum(a.values()))
+        extra = None
+        if self.co_list.get("leads"):
+            extra = ("本部リスト", cols(self.co_list, sum(hb_am.values())), hb_am)
         head = [("リードを取った月", "l"), ("リード", ""), ("架電した", "a"),
                 ("予約になった", "a"), ("面談した", ""), ("成約", "a"),
                 ("未着手（架電できる）", ""), ("対象外", "x")]
-        return self._matrix(agg, head, metrics, "予約になった月")
+        return self._matrix(agg, head, metrics, "予約になった月", extra)
 
     def sec_chain2(self):
         # 予約月 → 面談月。行ごとに 予約 ＝ 面談 ＋ 流れた ＋ まだ で閉じる。
@@ -679,8 +719,10 @@ class Page:
         for day, chs in (self.D.get("direct_day") or {}).items():
             for c, v in chs.items():
                 by[day[:7]][c] += v.get("leads", 0)
-        head = [("月", "l"), ("合計", "a")] + [(nm, "") for _, nm in CHANNELS]
-        rows = [(self.ml(m), n(sum(by[m].values())), *[n(by[m][c]) for c in CHANNEL_KEYS])
+        # 合計は1の「リード獲得」と同じ数（本部リストを除く）。
+        head = [("月", "l"), ("合計<i>本部リスト除く</i>", "a")] + [(nm, "") for _, nm in CHANNELS]
+        rows = [(self.ml(m), n(sum(v for c, v in by[m].items() if c != LIST_CH)),
+                 *[n(by[m][c]) for c in CHANNEL_KEYS])
                 for m in self.months if m >= PERIOD_FROM]
         return tbl(head, rows)
 
@@ -826,11 +868,13 @@ class Page:
     def sec_business(self):
         s, a = defaultdict(float), defaultdict(float)
         for chs in (self.D.get("direct") or {}).values():
-            for v in chs.values():
+            for c, v in chs.items():
                 for k in ("leads", "cost", "deals", "won", "won_amount"):
                     s[k] += v.get(k) or 0
                 # CPLの分母は広告シートのCV（あるチャネル）とリード数。
-                s["cvden"] += v.get("cv") or v.get("leads") or 0
+                # 本部リストは費用をかけて取ったリードではないので分母に入れない。
+                if c != LIST_CH:
+                    s["cvden"] += v.get("cv") or v.get("leads") or 0
         for v in (self.D.get("agency") or {}).values():
             for k in ("leads", "deals", "won", "won_amount"):
                 a[k] += v.get(k) or 0
