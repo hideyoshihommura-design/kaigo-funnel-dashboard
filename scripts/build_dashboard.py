@@ -493,7 +493,7 @@ class Page:
     def sec_progress(self):
         past = [m for m in self.shown if m != self.cur]
         h = ['<table class="prog"><thead><tr><th class="l">指標</th><th>目標／月</th>',
-             f'<th class="now">{self.ml(self.cur)}<i>{self.elapsed}/{self.dim}日</i></th>',
+             f'<th class="now">{self.ml(self.cur)}<i>{self.elapsed}日経過／{self.dim}日</i></th>',
              '<th class="now">着地見込み<i>このペースなら</i></th>']
         h += [f"<th>{self.ml(m)}</th>" for m in past]
         h.append("</tr></thead><tbody>")
