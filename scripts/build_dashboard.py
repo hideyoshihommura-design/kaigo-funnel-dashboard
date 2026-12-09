@@ -481,11 +481,13 @@ class Page:
             cls = "weak"
         txt = yen(v) if f == "cpl" else f"{v:,.0f}"
         sub = ""
-        # 率はセルの中に小さく。架電件数・面談実施はすぐ上の行にあるので分母は書かない。
+        # 率はセルの中に小さく。架電件数はすぐ上の行にあるので分母は書かない。
+        # 成約率はここに出さない（2026-12-09）。その月の成約はその月の面談から
+        # 出たものではなく（面談→成約に1ヶ月以上かかる）、月0〜2件で 0%↔25% を
+        # 行き来するだけだった。着地見込みでは必ず今月と同じ値にもなる。
+        # 成約率は ③（面談月ごと・同じ人で割る）に出す。
         if f == "cappts":
             sub = f"<i>商談化率 {pct(k['cappts'], k['called'])}</i>"
-        elif f == "wons":
-            sub = f"<i>成約率 {pct(k['wons'], k['mtgs'])}</i>"
         return f'<td class="{cls}">{txt}{sub}</td>'
 
     def sec_progress(self):
@@ -499,8 +501,6 @@ class Page:
             t = yen(TARGETS[f]) if f == "cpl" else f"{TARGETS[f]:,}"
             if f == "cappts":
                 t += f"<i>商談化率 {CONV_TARGET:.0%}</i>"
-            elif f == "wons":
-                t += f"<i>成約率 {WIN_TARGET:.0%}</i>"
             lab = label + (f"<i>{note}</i>" if note else "")
             h.append(f'<tr><td class="l">{lab}</td><td class="tg">{t}</td>')
             h.append(self._cell(f, self.cur, plain=True))
@@ -529,7 +529,7 @@ class Page:
     def _vendor_full_months(self, keys):
         return [m for m in keys if VENDOR_START_MONTH < m < self.cur]
 
-    def _rates(self, keys):
+    def _rates(self, keys, win_rate=True):
         K = self.K
         s = {f: sum(K[m][f] for m in keys)
              for f in ("spend", "cv", "called", "cappts", "mtgs", "wons", "wonamt")}
@@ -539,7 +539,10 @@ class Page:
         unit = yen(fee * len(vm) / vc) if fee and vc else DASH
         return [("CPL", yen(safe_div(s["spend"], s["cv"]) or 0), yen(TARGETS["cpl"])),
                 ("商談化率", pct(s["cappts"], s["called"]), f"{CONV_TARGET:.0%}"),
-                ("成約率", pct(s["wons"], s["mtgs"]), f"{WIN_TARGET:.0%}"),
+                # 直近3ヶ月では出さない（1 の成約率を外したのと同じ理由。
+                # 面談と成約の月がずれるので、短い期間だと別の人で割ることになる）。
+                ("成約率", pct(s["wons"], s["mtgs"]) if win_rate else DASH,
+                 f"{WIN_TARGET:.0%}"),
                 ("平均成約単価", yen(safe_div(s["wonamt"], s["wons"]) or 0),
                  f"¥{UNIT_PRICE // 10000}万"),
                 ("架電単価（業者）", unit, "—")]
@@ -549,7 +552,7 @@ class Page:
         allm = [m for m in self.months if m >= PERIOD_FROM]
         if not done:
             return ""
-        a, b = self._rates(done), self._rates(allm)
+        a, b = self._rates(done, win_rate=False), self._rates(allm)
         h = ['<table class="side"><thead><tr><th class="l"></th><th>前提</th>'
              f'<th>直近{len(done)}ヶ月<i>{self.ml(done[-1])}〜{self.ml(done[0])}</i></th>'
              '<th>全期間</th></tr></thead><tbody>']
@@ -586,9 +589,12 @@ class Page:
     def old_label(self):
         return f"{self.ml(PERIOD_FROM)}〜{self.ml(prev_m(CHAIN_FROM))}"
 
-    def _matrix(self, agg, head, metrics, group, extra=None):
+    def _matrix(self, agg, head, metrics, group, extra=None, fmt=None):
         """行＝月、左に件数の列、右に月の列。agg[行の月] = {列の月|lost|pending: 件数}.
         extra=(見出し, 件数の列, {列の月: 件数}) は月の行の下に1行足す（合計にも入る）。"""
+        # fmt は件数の列を文字にする。率の列を足すときに使う（率は行を足せないので、
+        # 合計行も足した件数から計算し直す）。
+        fmt = fmt or (lambda r: [n(x) for x in r])
         rows, tot, old = [], None, None
         tm, om = defaultdict(int), defaultdict(int)
         for m in sorted(agg, reverse=True):
@@ -605,19 +611,19 @@ class Page:
                 for k, v in mo.items():
                     om[k] += v
                 continue
-            rows.append((self.ml(m), *[n(x) for x in r], *self.mcells(mo, m)))
+            rows.append((self.ml(m), *fmt(r), *self.mcells(mo, m)))
         if old is not None:
-            rows.append((self.old_label(), *[n(x) for x in old], *self.mcells(om)))
+            rows.append((self.old_label(), *fmt(old), *self.mcells(om)))
         if extra is not None:
             lab, r, mo = extra
             tot = r if tot is None else [x + y for x, y in zip(tot, r)]
             for k, v in mo.items():
                 tm[k] += v
-            rows.append((lab, *[n(x) for x in r], *self.mcells(mo)))
+            rows.append((lab, *fmt(r), *self.mcells(mo)))
         if tot is None:
             return ""
         return tbl(head + self.mhead(), rows,
-                   ("合計", *[n(x) for x in tot], *self.mcells(tm)), (len(head), group))
+                   ("合計", *fmt(tot), *self.mcells(tm)), (len(head), group))
 
     def sec_chain1(self):
         # 獲得月 → 予約月。リード・架電・面談・成約・残りもすべて獲得月（コホート）。
@@ -675,9 +681,14 @@ class Page:
         def metrics(mm, a):
             won = sum(v for k, v in a.items() if k[:2] == "20")
             return [sum(a.values()), won, a.get("lost", 0), a.get("pending", 0)]
-        head = [("面談した月", "l"), ("面談", ""), ("成約", "a"), ("不成約", ""),
-                ("まだ", "")]
-        return self._matrix(mc, head, metrics, "成約した月")
+        # 成約率＝成約 ÷ 面談（その月に面談した人のうち何人成約したか）。
+        # 分子と分母が同じ人なので、1 の表から移した（2026-12-09）。
+        # 新しい月は「まだ」が多いので低く出る。決着してから読む。
+        def fmt(r):
+            return [n(r[0]), n(r[1]), pct(r[1], r[0]), n(r[2]), n(r[3])]
+        head = [("面談した月", "l"), ("面談", ""), ("成約", "a"),
+                (f"成約率<i>目標 {WIN_TARGET:.0%}</i>", ""), ("不成約", ""), ("まだ", "")]
+        return self._matrix(mc, head, metrics, "成約した月", fmt=fmt)
 
     # ======================================================================
     # 3 ウェビナー別・展示会別
