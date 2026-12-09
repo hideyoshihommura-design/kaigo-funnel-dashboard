@@ -1,6 +1,6 @@
 {
  "title": "ホリエモンAI学校 介護校 ファネルダッシュボード",
- "generated_at": "2026-12-09",
+ "generated_at": "2026-12-10",
  "week_starts": [
   "2025-09-01",
   "2025-09-08",
@@ -4348,7 +4348,7 @@
     "taisho": 0
    },
    "web": {
-    "leads": 54,
+    "leads": 53,
     "cost": 230550,
     "appts": 2,
     "mtgs": 1,
@@ -4356,11 +4356,11 @@
     "deals": 2,
     "won": 0,
     "won_amount": 0,
-    "called": 5,
+    "called": 4,
     "cappt": 0,
-    "handled": 7,
+    "handled": 6,
     "done": 3,
-    "wip": 2,
+    "wip": 1,
     "backlog": 36,
     "blnomail": 0,
     "taisho": 0,
@@ -4403,7 +4403,7 @@
     "taisho": 0
    },
    "caretech": {
-    "leads": 1,
+    "leads": 2,
     "cost": 0,
     "appts": 0,
     "mtgs": 0,
@@ -4411,11 +4411,11 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 1,
+    "called": 2,
     "cappt": 0,
-    "handled": 1,
+    "handled": 2,
     "done": 1,
-    "wip": 0,
+    "wip": 1,
     "backlog": 0,
     "blnomail": 0,
     "taisho": 0
@@ -12622,7 +12622,7 @@
    "won": 0
   },
   "2026-12": {
-   "leads": 4,
+   "leads": 5,
    "called": 2,
    "appts": 0,
    "mtgs": 0,
@@ -12669,8 +12669,8 @@
   },
   "2026-09": {
    "2026-12": 1,
-   "lost": 11,
-   "pending": 5
+   "lost": 12,
+   "pending": 4
   },
   "2026-10": {
    "lost": 10,
@@ -14829,7 +14829,7 @@
    "cv_manual": false,
    "imp": 625150,
    "clicks": 21221,
-   "leads": 40,
+   "leads": 39,
    "deals": 1,
    "won": 0,
    "won_amount": 0
@@ -24079,7 +24079,7 @@
     "taisho": 0
    },
    "web": {
-    "leads": 7,
+    "leads": 6,
     "cost": 37806,
     "appts": 0,
     "mtgs": 0,
@@ -24087,11 +24087,11 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 1,
+    "called": 0,
     "cappt": 0,
-    "handled": 1,
+    "handled": 0,
     "done": 0,
-    "wip": 1,
+    "wip": 0,
     "backlog": 5,
     "blnomail": 0,
     "taisho": 0,
@@ -24134,7 +24134,7 @@
     "taisho": 0
    },
    "caretech": {
-    "leads": 0,
+    "leads": 1,
     "cost": 0,
     "appts": 0,
     "mtgs": 0,
@@ -24142,11 +24142,11 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 0,
+    "called": 1,
     "cappt": 0,
-    "handled": 0,
+    "handled": 1,
     "done": 0,
-    "wip": 0,
+    "wip": 1,
     "backlog": 0,
     "blnomail": 0,
     "taisho": 0
