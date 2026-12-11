@@ -1,6 +1,6 @@
 {
  "title": "ホリエモンAI学校 介護校 ファネルダッシュボード",
- "generated_at": "2026-12-11",
+ "generated_at": "2026-12-12",
  "week_starts": [
   "2025-09-01",
   "2025-09-08",
@@ -5896,7 +5896,7 @@
     "taisho": 0
    },
    "web": {
-    "leads": 42,
+    "leads": 41,
     "cost": 76187,
     "appts": 4,
     "mtgs": 3,
@@ -5904,11 +5904,11 @@
     "deals": 4,
     "won": 0,
     "won_amount": 0,
-    "called": 29,
+    "called": 28,
     "cappt": 3,
-    "handled": 29,
+    "handled": 28,
     "done": 18,
-    "wip": 11,
+    "wip": 10,
     "backlog": 11,
     "blnomail": 0,
     "taisho": 0,
@@ -5951,7 +5951,7 @@
     "taisho": 0
    },
    "caretech": {
-    "leads": 0,
+    "leads": 1,
     "cost": 0,
     "appts": 0,
     "mtgs": 0,
@@ -5959,11 +5959,11 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 0,
+    "called": 1,
     "cappt": 0,
-    "handled": 0,
+    "handled": 1,
     "done": 0,
-    "wip": 0,
+    "wip": 1,
     "backlog": 0,
     "blnomail": 0,
     "taisho": 0
@@ -8605,8 +8605,8 @@
     "taisho": 0
    },
    "web": {
-    "leads": 25,
-    "cost": 102684,
+    "leads": 28,
+    "cost": 118159,
     "appts": 0,
     "mtgs": 0,
     "props": 0,
@@ -8618,10 +8618,10 @@
     "handled": 19,
     "done": 0,
     "wip": 19,
-    "backlog": 6,
+    "backlog": 9,
     "blnomail": 0,
     "taisho": 0,
-    "cv": 38
+    "cv": 44
    },
    "line": {
     "leads": 0,
@@ -11972,11 +11972,23 @@
    "appts": 1,
    "mtgs": 0,
    "called": 8,
-   "leads": 4,
+   "leads": 6,
    "vcalls": 21,
    "vconn": 8,
    "vcalled": 5,
    "cappts": 1
+  },
+  "2026-12-12": {
+   "calls": 0,
+   "connected": 0,
+   "appts": 0,
+   "mtgs": 0,
+   "called": 0,
+   "leads": 1,
+   "vcalls": 0,
+   "vconn": 0,
+   "vcalled": 0,
+   "cappts": 0
   }
  },
  "fs": {
@@ -14956,7 +14968,7 @@
    "cv_manual": false,
    "imp": 41101,
    "clicks": 967,
-   "leads": 64,
+   "leads": 63,
    "deals": 1,
    "won": 0,
    "won_amount": 0
@@ -15384,10 +15396,10 @@
    "cv": 52
   },
   "2026-12-07": {
-   "spend": 80994,
-   "imp": 30698,
-   "clicks": 641,
-   "cv": 34
+   "spend": 94163,
+   "imp": 36367,
+   "clicks": 758,
+   "cv": 40
   }
  },
  "adperf_day": {
@@ -16544,16 +16556,22 @@
    "cv": 10
   },
   "2026-12-10": {
-   "spend": 7925,
-   "imp": 3299,
+   "spend": 7926,
+   "imp": 3300,
    "clicks": 68,
    "cv": 2
   },
   "2026-12-11": {
-   "spend": 22708,
-   "imp": 8188,
-   "clicks": 214,
-   "cv": 9
+   "spend": 31313,
+   "imp": 11981,
+   "clicks": 296,
+   "cv": 12
+  },
+  "2026-12-12": {
+   "spend": 4563,
+   "imp": 1875,
+   "clicks": 35,
+   "cv": 3
   }
  },
  "ad_day": {
@@ -19599,8 +19617,8 @@
   },
   "2026-12-09": {
    "Meta/あおぞらTech": {
-    "spend": 5927,
-    "imp": 958,
+    "spend": 5930,
+    "imp": 959,
     "clicks": 35,
     "cv": 1
    },
@@ -19613,30 +19631,38 @@
   },
   "2026-12-10": {
    "Meta/あおぞらTech": {
-    "spend": 5070,
-    "imp": 922,
+    "spend": 5082,
+    "imp": 924,
     "clicks": 28,
     "cv": 0
    },
    "Meta/ウェビナー": {
-    "spend": 7925,
-    "imp": 3299,
+    "spend": 7926,
+    "imp": 3300,
     "clicks": 68,
     "cv": 2
    }
   },
   "2026-12-11": {
    "Meta/あおぞらTech": {
-    "spend": 96,
-    "imp": 28,
-    "clicks": 0,
+    "spend": 2387,
+    "imp": 450,
+    "clicks": 8,
     "cv": 0
    },
    "Meta/ウェビナー": {
-    "spend": 22708,
-    "imp": 8188,
-    "clicks": 214,
-    "cv": 9
+    "spend": 31313,
+    "imp": 11981,
+    "clicks": 296,
+    "cv": 12
+   }
+  },
+  "2026-12-12": {
+   "Meta/ウェビナー": {
+    "spend": 4563,
+    "imp": 1875,
+    "clicks": 35,
+    "cv": 3
    }
   }
  },
@@ -34744,7 +34770,7 @@
     "taisho": 0
    },
    "web": {
-    "leads": 9,
+    "leads": 8,
     "cost": 11761,
     "appts": 0,
     "mtgs": 0,
@@ -34752,11 +34778,11 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 5,
+    "called": 4,
     "cappt": 0,
-    "handled": 5,
+    "handled": 4,
     "done": 0,
-    "wip": 5,
+    "wip": 4,
     "backlog": 3,
     "blnomail": 0,
     "taisho": 0,
@@ -34799,7 +34825,7 @@
     "taisho": 0
    },
    "caretech": {
-    "leads": 0,
+    "leads": 1,
     "cost": 0,
     "appts": 0,
     "mtgs": 0,
@@ -34807,11 +34833,11 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 0,
+    "called": 1,
     "cappt": 0,
-    "handled": 0,
+    "handled": 1,
     "done": 0,
-    "wip": 0,
+    "wip": 1,
     "backlog": 0,
     "blnomail": 0,
     "taisho": 0
@@ -52155,7 +52181,7 @@
    },
    "web": {
     "leads": 7,
-    "cost": 17188,
+    "cost": 17191,
     "appts": 0,
     "mtgs": 0,
     "props": 0,
@@ -52284,7 +52310,7 @@
    },
    "web": {
     "leads": 2,
-    "cost": 12995,
+    "cost": 13008,
     "appts": 0,
     "mtgs": 0,
     "props": 0,
@@ -52412,8 +52438,8 @@
     "taisho": 0
    },
    "web": {
-    "leads": 4,
-    "cost": 22804,
+    "leads": 6,
+    "cost": 33700,
     "appts": 0,
     "mtgs": 0,
     "props": 0,
@@ -52425,10 +52451,139 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 4,
+    "backlog": 6,
     "blnomail": 0,
     "taisho": 0,
-    "cv": 9
+    "cv": 12
+   },
+   "line": {
+    "leads": 0,
+    "cost": 0,
+    "appts": 0,
+    "mtgs": 0,
+    "props": 0,
+    "deals": 0,
+    "won": 0,
+    "won_amount": 0,
+    "called": 0,
+    "cappt": 0,
+    "handled": 0,
+    "done": 0,
+    "wip": 0,
+    "backlog": 0,
+    "blnomail": 0,
+    "taisho": 0
+   },
+   "referral": {
+    "leads": 0,
+    "cost": 0,
+    "appts": 0,
+    "mtgs": 0,
+    "props": 0,
+    "deals": 0,
+    "won": 0,
+    "won_amount": 0,
+    "called": 0,
+    "cappt": 0,
+    "handled": 0,
+    "done": 0,
+    "wip": 0,
+    "backlog": 0,
+    "blnomail": 0,
+    "taisho": 0
+   },
+   "caretech": {
+    "leads": 0,
+    "cost": 0,
+    "appts": 0,
+    "mtgs": 0,
+    "props": 0,
+    "deals": 0,
+    "won": 0,
+    "won_amount": 0,
+    "called": 0,
+    "cappt": 0,
+    "handled": 0,
+    "done": 0,
+    "wip": 0,
+    "backlog": 0,
+    "blnomail": 0,
+    "taisho": 0
+   },
+   "honbu": {
+    "leads": 0,
+    "cost": 0,
+    "appts": 0,
+    "mtgs": 0,
+    "props": 0,
+    "deals": 0,
+    "won": 0,
+    "won_amount": 0,
+    "called": 0,
+    "cappt": 0,
+    "handled": 0,
+    "done": 0,
+    "wip": 0,
+    "backlog": 0,
+    "blnomail": 0,
+    "taisho": 0
+   },
+   "other": {
+    "leads": 0,
+    "cost": 0,
+    "appts": 0,
+    "mtgs": 0,
+    "props": 0,
+    "deals": 0,
+    "won": 0,
+    "won_amount": 0,
+    "called": 0,
+    "cappt": 0,
+    "handled": 0,
+    "done": 0,
+    "wip": 0,
+    "backlog": 0,
+    "blnomail": 0,
+    "taisho": 0
+   }
+  },
+  "2026-12-12": {
+   "event": {
+    "leads": 0,
+    "cost": 0,
+    "appts": 0,
+    "mtgs": 0,
+    "props": 0,
+    "deals": 0,
+    "won": 0,
+    "won_amount": 0,
+    "called": 0,
+    "cappt": 0,
+    "handled": 0,
+    "done": 0,
+    "wip": 0,
+    "backlog": 0,
+    "blnomail": 0,
+    "taisho": 0
+   },
+   "web": {
+    "leads": 1,
+    "cost": 4563,
+    "appts": 0,
+    "mtgs": 0,
+    "props": 0,
+    "deals": 0,
+    "won": 0,
+    "won_amount": 0,
+    "called": 0,
+    "cappt": 0,
+    "handled": 0,
+    "done": 0,
+    "wip": 0,
+    "backlog": 1,
+    "blnomail": 0,
+    "taisho": 0,
+    "cv": 3
    },
    "line": {
     "leads": 0,
