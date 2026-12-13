@@ -8605,8 +8605,8 @@
     "taisho": 0
    },
    "web": {
-    "leads": 37,
-    "cost": 153783,
+    "leads": 39,
+    "cost": 169371,
     "appts": 0,
     "mtgs": 0,
     "props": 0,
@@ -8618,10 +8618,10 @@
     "handled": 19,
     "done": 0,
     "wip": 19,
-    "backlog": 18,
+    "backlog": 20,
     "blnomail": 0,
     "taisho": 0,
-    "cv": 56
+    "cv": 64
    },
    "line": {
     "leads": 0,
@@ -11996,7 +11996,7 @@
    "appts": 0,
    "mtgs": 0,
    "called": 0,
-   "leads": 2,
+   "leads": 4,
    "vcalls": 0,
    "vconn": 0,
    "vcalled": 0,
@@ -15408,10 +15408,10 @@
    "cv": 52
   },
   "2026-12-07": {
-   "spend": 125218,
-   "imp": 47408,
-   "clicks": 993,
-   "cv": 50
+   "spend": 138502,
+   "imp": 52246,
+   "clicks": 1102,
+   "cv": 58
   }
  },
  "adperf_day": {
@@ -16581,15 +16581,15 @@
   },
   "2026-12-12": {
    "spend": 30898,
-   "imp": 11412,
+   "imp": 11417,
    "clicks": 222,
    "cv": 12
   },
   "2026-12-13": {
-   "spend": 4679,
-   "imp": 1494,
-   "clicks": 48,
-   "cv": 1
+   "spend": 17963,
+   "imp": 6327,
+   "clicks": 157,
+   "cv": 9
   }
  },
  "ad_day": {
@@ -19677,24 +19677,30 @@
   },
   "2026-12-12": {
    "Meta/あおぞらTech": {
-    "spend": 2553,
-    "imp": 444,
-    "clicks": 13,
+    "spend": 3711,
+    "imp": 699,
+    "clicks": 20,
     "cv": 1
    },
    "Meta/ウェビナー": {
     "spend": 30898,
-    "imp": 11412,
+    "imp": 11417,
     "clicks": 222,
     "cv": 12
    }
   },
   "2026-12-13": {
+   "Meta/あおぞらTech": {
+    "spend": 1146,
+    "imp": 263,
+    "clicks": 4,
+    "cv": 0
+   },
    "Meta/ウェビナー": {
-    "spend": 4679,
-    "imp": 1494,
-    "clicks": 48,
-    "cv": 1
+    "spend": 17963,
+    "imp": 6327,
+    "clicks": 157,
+    "cv": 9
    }
   }
  },
@@ -52600,7 +52606,7 @@
    },
    "web": {
     "leads": 8,
-    "cost": 33451,
+    "cost": 34609,
     "appts": 0,
     "mtgs": 0,
     "props": 0,
@@ -52728,8 +52734,8 @@
     "taisho": 0
    },
    "web": {
-    "leads": 2,
-    "cost": 4679,
+    "leads": 4,
+    "cost": 19109,
     "appts": 0,
     "mtgs": 0,
     "props": 0,
@@ -52741,10 +52747,10 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 2,
+    "backlog": 4,
     "blnomail": 0,
     "taisho": 0,
-    "cv": 1
+    "cv": 9
    },
    "line": {
     "leads": 0,
