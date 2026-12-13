@@ -15224,6 +15224,26 @@
    "deals": 5,
    "won": 0,
    "won_amount": 0
+  },
+  {
+   "name": "第19回 送迎表",
+   "start": "2026-12-01",
+   "end": "2026-12-09",
+   "days": 9,
+   "cost": 185018,
+   "cost_days": 9,
+   "cost_est_days": 0,
+   "cost_manual": false,
+   "cv": 69,
+   "cv_days": 9,
+   "cv_est_days": 0,
+   "cv_manual": false,
+   "imp": 85211,
+   "clicks": 1553,
+   "leads": 58,
+   "deals": 1,
+   "won": 0,
+   "won_amount": 0
   }
  ],
  "adperf": {
