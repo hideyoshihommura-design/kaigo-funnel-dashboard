@@ -8488,8 +8488,8 @@
     "called": 39,
     "cappt": 2,
     "handled": 39,
-    "done": 24,
-    "wip": 15,
+    "done": 25,
+    "wip": 14,
     "backlog": 3,
     "blnomail": 0,
     "taisho": 0,
@@ -8606,7 +8606,7 @@
     "taisho": 0
    },
    "web": {
-    "leads": 40,
+    "leads": 39,
     "cost": 177513,
     "appts": 0,
     "mtgs": 0,
@@ -8614,12 +8614,12 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 19,
+    "called": 27,
     "cappt": 0,
-    "handled": 19,
+    "handled": 27,
     "done": 1,
-    "wip": 18,
-    "backlog": 21,
+    "wip": 26,
+    "backlog": 12,
     "blnomail": 0,
     "taisho": 0,
     "cv": 66
@@ -8661,7 +8661,7 @@
     "taisho": 0
    },
    "caretech": {
-    "leads": 1,
+    "leads": 2,
     "cost": 0,
     "appts": 0,
     "mtgs": 0,
@@ -8674,7 +8674,7 @@
     "handled": 1,
     "done": 0,
     "wip": 1,
-    "backlog": 0,
+    "backlog": 1,
     "blnomail": 0,
     "taisho": 0
    },
@@ -8735,7 +8735,7 @@
     "taisho": 0
    },
    "web": {
-    "leads": 20,
+    "leads": 21,
     "cost": 62489,
     "appts": 0,
     "mtgs": 0,
@@ -8743,12 +8743,12 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 7,
+    "called": 13,
     "cappt": 0,
-    "handled": 7,
+    "handled": 13,
     "done": 0,
-    "wip": 7,
-    "backlog": 13,
+    "wip": 13,
+    "backlog": 8,
     "blnomail": 0,
     "taisho": 0,
     "cv": 25
@@ -12184,15 +12184,15 @@
    "cappts": 1
   },
   "2026-12-17": {
-   "calls": 19,
-   "connected": 7,
+   "calls": 40,
+   "connected": 10,
    "appts": 1,
    "mtgs": 0,
-   "called": 7,
-   "leads": 2,
-   "vcalls": 19,
-   "vconn": 7,
-   "vcalled": 7,
+   "called": 21,
+   "leads": 3,
+   "vcalls": 40,
+   "vconn": 10,
+   "vcalled": 21,
    "cappts": 1
   }
  },
@@ -12886,7 +12886,7 @@
    "won": 0
   },
   "2026-12": {
-   "leads": 9,
+   "leads": 10,
    "called": 5,
    "appts": 0,
    "mtgs": 0,
@@ -15544,7 +15544,7 @@
    "cv_manual": false,
    "imp": 49962,
    "clicks": 1115,
-   "leads": 41,
+   "leads": 40,
    "deals": 0,
    "won": 0,
    "won_amount": 0
@@ -52103,8 +52103,8 @@
     "called": 8,
     "cappt": 0,
     "handled": 8,
-    "done": 7,
-    "wip": 1,
+    "done": 8,
+    "wip": 0,
     "backlog": 1,
     "blnomail": 0,
     "taisho": 0,
@@ -52866,7 +52866,7 @@
     "taisho": 0
    },
    "web": {
-    "leads": 6,
+    "leads": 5,
     "cost": 35757,
     "appts": 0,
     "mtgs": 0,
@@ -52879,7 +52879,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 6,
+    "backlog": 5,
     "blnomail": 0,
     "taisho": 0,
     "cv": 13
@@ -52921,7 +52921,7 @@
     "taisho": 0
    },
    "caretech": {
-    "leads": 0,
+    "leads": 1,
     "cost": 0,
     "appts": 0,
     "mtgs": 0,
@@ -52934,7 +52934,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 0,
+    "backlog": 1,
     "blnomail": 0,
     "taisho": 0
    },
@@ -53003,12 +53003,12 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 0,
+    "called": 3,
     "cappt": 0,
-    "handled": 0,
+    "handled": 3,
     "done": 0,
-    "wip": 0,
-    "backlog": 8,
+    "wip": 3,
+    "backlog": 5,
     "blnomail": 0,
     "taisho": 0,
     "cv": 13
@@ -53132,12 +53132,12 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 0,
+    "called": 5,
     "cappt": 0,
-    "handled": 0,
+    "handled": 5,
     "done": 0,
-    "wip": 0,
-    "backlog": 5,
+    "wip": 5,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": 11
@@ -53261,12 +53261,12 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 1,
+    "called": 7,
     "cappt": 0,
-    "handled": 1,
+    "handled": 7,
     "done": 0,
-    "wip": 1,
-    "backlog": 9,
+    "wip": 7,
+    "backlog": 3,
     "blnomail": 0,
     "taisho": 0,
     "cv": 7
@@ -53640,7 +53640,7 @@
     "taisho": 0
    },
    "web": {
-    "leads": 0,
+    "leads": 1,
     "cost": 0,
     "appts": 0,
     "mtgs": 0,
@@ -53653,7 +53653,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 0,
+    "backlog": 1,
     "blnomail": 0,
     "taisho": 0
    },
@@ -54202,7 +54202,7 @@
    "appointed": 3
   },
   "2026-12-14": {
-   "called": 68,
+   "called": 82,
    "appointed": 2
   }
  },
