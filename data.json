@@ -8543,8 +8543,8 @@
     "called": 1,
     "cappt": 0,
     "handled": 1,
-    "done": 0,
-    "wip": 1,
+    "done": 1,
+    "wip": 0,
     "backlog": 1,
     "blnomail": 0,
     "taisho": 0
@@ -8798,12 +8798,12 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 0,
+    "called": 1,
     "cappt": 0,
-    "handled": 0,
+    "handled": 1,
     "done": 0,
-    "wip": 0,
-    "backlog": 6,
+    "wip": 1,
+    "backlog": 5,
     "blnomail": 0,
     "taisho": 0
    },
@@ -12196,11 +12196,11 @@
    "cappts": 1
   },
   "2026-12-18": {
-   "calls": 25,
+   "calls": 28,
    "connected": 6,
    "appts": 1,
    "mtgs": 0,
-   "called": 11,
+   "called": 12,
    "leads": 12,
    "vcalls": 25,
    "vconn": 6,
@@ -12923,7 +12923,7 @@
   },
   "2026-12": {
    "leads": 14,
-   "called": 6,
+   "called": 7,
    "appts": 0,
    "mtgs": 0,
    "won": 0
@@ -52034,8 +52034,8 @@
     "called": 1,
     "cappt": 0,
     "handled": 1,
-    "done": 0,
-    "wip": 1,
+    "done": 1,
+    "wip": 0,
     "backlog": 0,
     "blnomail": 0,
     "taisho": 0
@@ -53837,12 +53837,12 @@
     "deals": 0,
     "won": 0,
     "won_amount": 0,
-    "called": 0,
+    "called": 1,
     "cappt": 0,
-    "handled": 0,
+    "handled": 1,
     "done": 0,
-    "wip": 0,
-    "backlog": 3,
+    "wip": 1,
+    "backlog": 2,
     "blnomail": 0,
     "taisho": 0
    },
@@ -54724,7 +54724,7 @@
    "appointed": 3
   },
   "2026-12-14": {
-   "called": 93,
+   "called": 94,
    "appointed": 2
   }
  },
