@@ -475,8 +475,8 @@
     "handled": 2,
     "done": 0,
     "wip": 0,
-    "backlog": 130,
-    "blnomail": 11,
+    "backlog": 6,
+    "blnomail": 2,
     "taisho": 0
    },
    "web": {
@@ -493,7 +493,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 1,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": null
@@ -751,7 +751,7 @@
     "handled": 4,
     "done": 1,
     "wip": 2,
-    "backlog": 12,
+    "backlog": 9,
     "blnomail": 0,
     "taisho": 0,
     "cv": null
@@ -1636,7 +1636,7 @@
     "handled": 8,
     "done": 0,
     "wip": 0,
-    "backlog": 113,
+    "backlog": 86,
     "blnomail": 5,
     "taisho": 0
    },
@@ -3313,7 +3313,7 @@
     "handled": 3,
     "done": 1,
     "wip": 0,
-    "backlog": 153,
+    "backlog": 88,
     "blnomail": 2,
     "taisho": 0
    },
@@ -3847,7 +3847,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 1,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": null
@@ -4105,7 +4105,7 @@
     "handled": 4,
     "done": 1,
     "wip": 2,
-    "backlog": 28,
+    "backlog": 20,
     "blnomail": 0,
     "taisho": 0,
     "cv": 45
@@ -4234,7 +4234,7 @@
     "handled": 6,
     "done": 1,
     "wip": 2,
-    "backlog": 50,
+    "backlog": 35,
     "blnomail": 1,
     "taisho": 0,
     "cv": 92
@@ -4363,7 +4363,7 @@
     "handled": 6,
     "done": 3,
     "wip": 1,
-    "backlog": 36,
+    "backlog": 24,
     "blnomail": 0,
     "taisho": 0,
     "cv": 65
@@ -4492,7 +4492,7 @@
     "handled": 5,
     "done": 2,
     "wip": 2,
-    "backlog": 17,
+    "backlog": 13,
     "blnomail": 0,
     "taisho": 0,
     "cv": 32
@@ -4621,8 +4621,8 @@
     "handled": 9,
     "done": 1,
     "wip": 5,
-    "backlog": 26,
-    "blnomail": 1,
+    "backlog": 13,
+    "blnomail": 0,
     "taisho": 0,
     "cv": 39
    },
@@ -4750,7 +4750,7 @@
     "handled": 3,
     "done": 0,
     "wip": 3,
-    "backlog": 18,
+    "backlog": 14,
     "blnomail": 0,
     "taisho": 0,
     "cv": 33
@@ -4861,7 +4861,7 @@
     "handled": 1,
     "done": 0,
     "wip": 0,
-    "backlog": 1,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0
    },
@@ -4879,7 +4879,7 @@
     "handled": 14,
     "done": 3,
     "wip": 9,
-    "backlog": 16,
+    "backlog": 9,
     "blnomail": 0,
     "taisho": 0,
     "cv": 33
@@ -5008,7 +5008,7 @@
     "handled": 34,
     "done": 9,
     "wip": 24,
-    "backlog": 19,
+    "backlog": 12,
     "blnomail": 0,
     "taisho": 0,
     "cv": 74
@@ -5137,7 +5137,7 @@
     "handled": 37,
     "done": 8,
     "wip": 28,
-    "backlog": 40,
+    "backlog": 31,
     "blnomail": 2,
     "taisho": 0,
     "cv": 128
@@ -5266,7 +5266,7 @@
     "handled": 41,
     "done": 6,
     "wip": 34,
-    "backlog": 16,
+    "backlog": 12,
     "blnomail": 0,
     "taisho": 0,
     "cv": 93
@@ -5395,8 +5395,8 @@
     "handled": 35,
     "done": 10,
     "wip": 23,
-    "backlog": 14,
-    "blnomail": 2,
+    "backlog": 12,
+    "blnomail": 1,
     "taisho": 0,
     "cv": 80
    },
@@ -5524,7 +5524,7 @@
     "handled": 43,
     "done": 7,
     "wip": 36,
-    "backlog": 11,
+    "backlog": 10,
     "blnomail": 0,
     "taisho": 0,
     "cv": 68
@@ -5653,7 +5653,7 @@
     "handled": 19,
     "done": 7,
     "wip": 12,
-    "backlog": 22,
+    "backlog": 18,
     "blnomail": 1,
     "taisho": 0,
     "cv": 46
@@ -5782,7 +5782,7 @@
     "handled": 32,
     "done": 8,
     "wip": 23,
-    "backlog": 38,
+    "backlog": 32,
     "blnomail": 1,
     "taisho": 0,
     "cv": 71
@@ -5911,7 +5911,7 @@
     "handled": 28,
     "done": 18,
     "wip": 10,
-    "backlog": 11,
+    "backlog": 9,
     "blnomail": 0,
     "taisho": 0,
     "cv": 44
@@ -6022,8 +6022,8 @@
     "handled": 178,
     "done": 76,
     "wip": 100,
-    "backlog": 342,
-    "blnomail": 27,
+    "backlog": 272,
+    "blnomail": 24,
     "taisho": 0
    },
    "web": {
@@ -6131,7 +6131,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 1,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0
    }
@@ -6151,8 +6151,8 @@
     "handled": 8,
     "done": 4,
     "wip": 4,
-    "backlog": 19,
-    "blnomail": 19,
+    "backlog": 18,
+    "blnomail": 18,
     "taisho": 0
    },
    "web": {
@@ -6427,7 +6427,7 @@
     "handled": 31,
     "done": 19,
     "wip": 11,
-    "backlog": 8,
+    "backlog": 5,
     "blnomail": 1,
     "taisho": 0,
     "cv": 34
@@ -8233,7 +8233,7 @@
     "handled": 43,
     "done": 36,
     "wip": 7,
-    "backlog": 3,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": 79
@@ -8362,7 +8362,7 @@
     "handled": 32,
     "done": 18,
     "wip": 13,
-    "backlog": 7,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": 63
@@ -8618,9 +8618,9 @@
     "called": 37,
     "cappt": 0,
     "handled": 37,
-    "done": 4,
-    "wip": 33,
-    "backlog": 2,
+    "done": 5,
+    "wip": 32,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": 66
@@ -8688,12 +8688,12 @@
     "deals": 1,
     "won": 0,
     "won_amount": 0,
-    "called": 122,
+    "called": 138,
     "cappt": 1,
-    "handled": 122,
-    "done": 22,
-    "wip": 100,
-    "backlog": 192,
+    "handled": 138,
+    "done": 29,
+    "wip": 109,
+    "backlog": 172,
     "blnomail": 0,
     "taisho": 0
    },
@@ -8749,7 +8749,7 @@
     "handled": 16,
     "done": 6,
     "wip": 10,
-    "backlog": 28,
+    "backlog": 22,
     "blnomail": 1,
     "taisho": 0,
     "cv": 67
@@ -9107,7 +9107,7 @@
    "handled": 0,
    "done": 0,
    "wip": 0,
-   "backlog": 1,
+   "backlog": 0,
    "blnomail": 0,
    "taisho": 0
   },
@@ -12401,15 +12401,15 @@
    "cappts": 0
   },
   "2026-12-23": {
-   "calls": 33,
-   "connected": 9,
+   "calls": 53,
+   "connected": 14,
    "appts": 2,
    "mtgs": 0,
-   "called": 9,
+   "called": 25,
    "leads": 2,
-   "vcalls": 33,
-   "vconn": 9,
-   "vcalled": 9,
+   "vcalls": 53,
+   "vconn": 14,
+   "vcalled": 25,
    "cappts": 2
   }
  },
@@ -20516,8 +20516,8 @@
     "handled": 2,
     "done": 0,
     "wip": 0,
-    "backlog": 130,
-    "blnomail": 11,
+    "backlog": 6,
+    "blnomail": 2,
     "taisho": 0
    },
    "web": {
@@ -20534,7 +20534,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 1,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0
    },
@@ -20662,7 +20662,7 @@
     "handled": 4,
     "done": 1,
     "wip": 2,
-    "backlog": 12,
+    "backlog": 9,
     "blnomail": 0,
     "taisho": 0
    },
@@ -21284,7 +21284,7 @@
     "handled": 4,
     "done": 0,
     "wip": 0,
-    "backlog": 100,
+    "backlog": 73,
     "blnomail": 2,
     "taisho": 0
    },
@@ -22180,7 +22180,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 39,
+    "backlog": 23,
     "blnomail": 0,
     "taisho": 0
    },
@@ -22308,7 +22308,7 @@
     "handled": 3,
     "done": 1,
     "wip": 0,
-    "backlog": 55,
+    "backlog": 29,
     "blnomail": 1,
     "taisho": 0
    },
@@ -22436,7 +22436,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 59,
+    "backlog": 36,
     "blnomail": 1,
     "taisho": 0
    },
@@ -22582,7 +22582,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 1,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0
    },
@@ -23223,7 +23223,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 4,
+    "backlog": 3,
     "blnomail": 0,
     "taisho": 0,
     "cv": 8
@@ -23481,7 +23481,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 5,
+    "backlog": 3,
     "blnomail": 0,
     "taisho": 0,
     "cv": 8
@@ -23610,7 +23610,7 @@
     "handled": 3,
     "done": 0,
     "wip": 2,
-    "backlog": 6,
+    "backlog": 5,
     "blnomail": 0,
     "taisho": 0,
     "cv": 12
@@ -23739,7 +23739,7 @@
     "handled": 1,
     "done": 1,
     "wip": 0,
-    "backlog": 11,
+    "backlog": 7,
     "blnomail": 0,
     "taisho": 0,
     "cv": 13
@@ -23868,7 +23868,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 6,
+    "backlog": 3,
     "blnomail": 0,
     "taisho": 0,
     "cv": 8
@@ -23997,7 +23997,7 @@
     "handled": 2,
     "done": 0,
     "wip": 1,
-    "backlog": 12,
+    "backlog": 5,
     "blnomail": 0,
     "taisho": 0,
     "cv": 22
@@ -24126,7 +24126,7 @@
     "handled": 2,
     "done": 1,
     "wip": 0,
-    "backlog": 6,
+    "backlog": 5,
     "blnomail": 0,
     "taisho": 0,
     "cv": 16
@@ -24255,7 +24255,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 5,
+    "backlog": 4,
     "blnomail": 0,
     "taisho": 0,
     "cv": 7
@@ -24513,7 +24513,7 @@
     "handled": 1,
     "done": 0,
     "wip": 0,
-    "backlog": 8,
+    "backlog": 7,
     "blnomail": 0,
     "taisho": 0,
     "cv": 15
@@ -24642,7 +24642,7 @@
     "handled": 1,
     "done": 0,
     "wip": 1,
-    "backlog": 11,
+    "backlog": 9,
     "blnomail": 1,
     "taisho": 0,
     "cv": 17
@@ -24771,7 +24771,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 6,
+    "backlog": 4,
     "blnomail": 0,
     "taisho": 0,
     "cv": 15
@@ -24900,7 +24900,7 @@
     "handled": 1,
     "done": 0,
     "wip": 1,
-    "backlog": 10,
+    "backlog": 7,
     "blnomail": 0,
     "taisho": 0,
     "cv": 11
@@ -25029,7 +25029,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 5,
+    "backlog": 3,
     "blnomail": 0,
     "taisho": 0,
     "cv": 8
@@ -25158,7 +25158,7 @@
     "handled": 3,
     "done": 1,
     "wip": 0,
-    "backlog": 10,
+    "backlog": 6,
     "blnomail": 0,
     "taisho": 0,
     "cv": 17
@@ -25545,7 +25545,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 2,
+    "backlog": 1,
     "blnomail": 0,
     "taisho": 0,
     "cv": 4
@@ -25803,7 +25803,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 7,
+    "backlog": 4,
     "blnomail": 0,
     "taisho": 0,
     "cv": 10
@@ -26190,7 +26190,7 @@
     "handled": 2,
     "done": 1,
     "wip": 1,
-    "backlog": 1,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": 6
@@ -26577,7 +26577,7 @@
     "handled": 1,
     "done": 0,
     "wip": 1,
-    "backlog": 4,
+    "backlog": 2,
     "blnomail": 0,
     "taisho": 0,
     "cv": 5
@@ -26706,7 +26706,7 @@
     "handled": 3,
     "done": 1,
     "wip": 1,
-    "backlog": 9,
+    "backlog": 6,
     "blnomail": 0,
     "taisho": 0,
     "cv": 9
@@ -26835,7 +26835,7 @@
     "handled": 2,
     "done": 0,
     "wip": 1,
-    "backlog": 1,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": 3
@@ -26964,7 +26964,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 2,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": 4
@@ -27093,7 +27093,7 @@
     "handled": 1,
     "done": 0,
     "wip": 1,
-    "backlog": 4,
+    "backlog": 1,
     "blnomail": 0,
     "taisho": 0,
     "cv": 7
@@ -27222,7 +27222,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 3,
+    "backlog": 2,
     "blnomail": 0,
     "taisho": 0,
     "cv": 4
@@ -27351,8 +27351,8 @@
     "handled": 2,
     "done": 0,
     "wip": 1,
-    "backlog": 3,
-    "blnomail": 1,
+    "backlog": 2,
+    "blnomail": 0,
     "taisho": 0,
     "cv": 7
    },
@@ -27609,7 +27609,7 @@
     "handled": 2,
     "done": 0,
     "wip": 2,
-    "backlog": 4,
+    "backlog": 3,
     "blnomail": 0,
     "taisho": 0,
     "cv": 7
@@ -27738,7 +27738,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 4,
+    "backlog": 3,
     "blnomail": 0,
     "taisho": 0,
     "cv": 8
@@ -27867,7 +27867,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 3,
+    "backlog": 2,
     "blnomail": 0,
     "taisho": 0,
     "cv": 7
@@ -28125,7 +28125,7 @@
     "handled": 1,
     "done": 0,
     "wip": 1,
-    "backlog": 5,
+    "backlog": 4,
     "blnomail": 0,
     "taisho": 0,
     "cv": 7
@@ -28512,7 +28512,7 @@
     "handled": 2,
     "done": 1,
     "wip": 1,
-    "backlog": 2,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": 8
@@ -28623,7 +28623,7 @@
     "handled": 1,
     "done": 0,
     "wip": 0,
-    "backlog": 1,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0
    },
@@ -28641,7 +28641,7 @@
     "handled": 3,
     "done": 1,
     "wip": 2,
-    "backlog": 3,
+    "backlog": 2,
     "blnomail": 0,
     "taisho": 0,
     "cv": 5
@@ -28770,7 +28770,7 @@
     "handled": 5,
     "done": 1,
     "wip": 2,
-    "backlog": 7,
+    "backlog": 4,
     "blnomail": 0,
     "taisho": 0,
     "cv": 9
@@ -29157,7 +29157,7 @@
     "handled": 2,
     "done": 0,
     "wip": 2,
-    "backlog": 2,
+    "backlog": 1,
     "blnomail": 0,
     "taisho": 0,
     "cv": 3
@@ -29286,7 +29286,7 @@
     "handled": 2,
     "done": 0,
     "wip": 2,
-    "backlog": 1,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": 8
@@ -29544,7 +29544,7 @@
     "handled": 2,
     "done": 1,
     "wip": 1,
-    "backlog": 5,
+    "backlog": 3,
     "blnomail": 0,
     "taisho": 0,
     "cv": 5
@@ -29673,7 +29673,7 @@
     "handled": 3,
     "done": 1,
     "wip": 2,
-    "backlog": 2,
+    "backlog": 1,
     "blnomail": 0,
     "taisho": 0,
     "cv": 4
@@ -29802,7 +29802,7 @@
     "handled": 11,
     "done": 3,
     "wip": 7,
-    "backlog": 2,
+    "backlog": 1,
     "blnomail": 0,
     "taisho": 0,
     "cv": 22
@@ -30060,7 +30060,7 @@
     "handled": 9,
     "done": 2,
     "wip": 7,
-    "backlog": 8,
+    "backlog": 6,
     "blnomail": 0,
     "taisho": 0,
     "cv": 23
@@ -30189,7 +30189,7 @@
     "handled": 6,
     "done": 1,
     "wip": 5,
-    "backlog": 10,
+    "backlog": 8,
     "blnomail": 1,
     "taisho": 0,
     "cv": 19
@@ -30318,7 +30318,7 @@
     "handled": 7,
     "done": 3,
     "wip": 4,
-    "backlog": 4,
+    "backlog": 3,
     "blnomail": 0,
     "taisho": 0,
     "cv": 23
@@ -30447,7 +30447,7 @@
     "handled": 4,
     "done": 2,
     "wip": 2,
-    "backlog": 7,
+    "backlog": 6,
     "blnomail": 0,
     "taisho": 0,
     "cv": 17
@@ -30576,7 +30576,7 @@
     "handled": 5,
     "done": 1,
     "wip": 4,
-    "backlog": 10,
+    "backlog": 6,
     "blnomail": 1,
     "taisho": 0,
     "cv": 17
@@ -30705,7 +30705,7 @@
     "handled": 3,
     "done": 0,
     "wip": 3,
-    "backlog": 2,
+    "backlog": 1,
     "blnomail": 0,
     "taisho": 0,
     "cv": 17
@@ -31221,7 +31221,7 @@
     "handled": 10,
     "done": 0,
     "wip": 10,
-    "backlog": 7,
+    "backlog": 6,
     "blnomail": 0,
     "taisho": 0,
     "cv": 29
@@ -31479,7 +31479,7 @@
     "handled": 5,
     "done": 0,
     "wip": 5,
-    "backlog": 3,
+    "backlog": 2,
     "blnomail": 0,
     "taisho": 0,
     "cv": 12
@@ -31608,7 +31608,7 @@
     "handled": 2,
     "done": 1,
     "wip": 1,
-    "backlog": 1,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": 2
@@ -31737,7 +31737,7 @@
     "handled": 6,
     "done": 0,
     "wip": 6,
-    "backlog": 1,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": 8
@@ -32253,7 +32253,7 @@
     "handled": 4,
     "done": 1,
     "wip": 3,
-    "backlog": 2,
+    "backlog": 1,
     "blnomail": 0,
     "taisho": 0,
     "cv": 10
@@ -32640,8 +32640,8 @@
     "handled": 6,
     "done": 1,
     "wip": 4,
-    "backlog": 3,
-    "blnomail": 2,
+    "backlog": 2,
+    "blnomail": 1,
     "taisho": 0,
     "cv": 13
    },
@@ -33027,7 +33027,7 @@
     "handled": 8,
     "done": 1,
     "wip": 7,
-    "backlog": 4,
+    "backlog": 3,
     "blnomail": 0,
     "taisho": 0,
     "cv": 15
@@ -33801,7 +33801,7 @@
     "handled": 1,
     "done": 0,
     "wip": 1,
-    "backlog": 4,
+    "backlog": 3,
     "blnomail": 0,
     "taisho": 0,
     "cv": 8
@@ -34188,7 +34188,7 @@
     "handled": 3,
     "done": 0,
     "wip": 3,
-    "backlog": 2,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": 5
@@ -34575,7 +34575,7 @@
     "handled": 5,
     "done": 2,
     "wip": 3,
-    "backlog": 3,
+    "backlog": 2,
     "blnomail": 0,
     "taisho": 0,
     "cv": 10
@@ -34704,7 +34704,7 @@
     "handled": 5,
     "done": 1,
     "wip": 4,
-    "backlog": 3,
+    "backlog": 2,
     "blnomail": 0,
     "taisho": 0,
     "cv": 5
@@ -35091,7 +35091,7 @@
     "handled": 7,
     "done": 0,
     "wip": 7,
-    "backlog": 8,
+    "backlog": 7,
     "blnomail": 0,
     "taisho": 0,
     "cv": 13
@@ -35220,7 +35220,7 @@
     "handled": 5,
     "done": 1,
     "wip": 4,
-    "backlog": 8,
+    "backlog": 7,
     "blnomail": 1,
     "taisho": 0,
     "cv": 19
@@ -35349,7 +35349,7 @@
     "handled": 7,
     "done": 3,
     "wip": 4,
-    "backlog": 8,
+    "backlog": 7,
     "blnomail": 0,
     "taisho": 0,
     "cv": 18
@@ -35478,7 +35478,7 @@
     "handled": 2,
     "done": 0,
     "wip": 1,
-    "backlog": 9,
+    "backlog": 7,
     "blnomail": 0,
     "taisho": 0,
     "cv": 7
@@ -35607,7 +35607,7 @@
     "handled": 4,
     "done": 0,
     "wip": 4,
-    "backlog": 3,
+    "backlog": 2,
     "blnomail": 0,
     "taisho": 0,
     "cv": 8
@@ -36381,7 +36381,7 @@
     "handled": 4,
     "done": 3,
     "wip": 1,
-    "backlog": 1,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": 5
@@ -37117,7 +37117,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 1,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0
    }
@@ -37266,8 +37266,8 @@
     "handled": 178,
     "done": 76,
     "wip": 100,
-    "backlog": 342,
-    "blnomail": 27,
+    "backlog": 272,
+    "blnomail": 24,
     "taisho": 0
    },
    "web": {
@@ -37524,8 +37524,8 @@
     "handled": 8,
     "done": 4,
     "wip": 4,
-    "backlog": 19,
-    "blnomail": 19,
+    "backlog": 18,
+    "blnomail": 18,
     "taisho": 0
    },
    "web": {
@@ -39219,7 +39219,7 @@
     "handled": 5,
     "done": 2,
     "wip": 2,
-    "backlog": 2,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": 7
@@ -39477,7 +39477,7 @@
     "handled": 7,
     "done": 3,
     "wip": 4,
-    "backlog": 4,
+    "backlog": 3,
     "blnomail": 0,
     "taisho": 0,
     "cv": 4
@@ -50695,7 +50695,7 @@
     "handled": 10,
     "done": 8,
     "wip": 2,
-    "backlog": 1,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": 19
@@ -50824,7 +50824,7 @@
     "handled": 10,
     "done": 5,
     "wip": 5,
-    "backlog": 2,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": 14
@@ -50953,7 +50953,7 @@
     "handled": 4,
     "done": 1,
     "wip": 3,
-    "backlog": 4,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": 13
@@ -51211,7 +51211,7 @@
     "handled": 6,
     "done": 4,
     "wip": 2,
-    "backlog": 1,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": 10
@@ -51340,7 +51340,7 @@
     "handled": 8,
     "done": 3,
     "wip": 4,
-    "backlog": 1,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": 14
@@ -51727,7 +51727,7 @@
     "handled": 2,
     "done": 2,
     "wip": 0,
-    "backlog": 1,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": 7
@@ -52827,12 +52827,12 @@
     "deals": 1,
     "won": 0,
     "won_amount": 0,
-    "called": 122,
+    "called": 138,
     "cappt": 1,
-    "handled": 122,
-    "done": 22,
-    "wip": 100,
-    "backlog": 192,
+    "handled": 138,
+    "done": 29,
+    "wip": 109,
+    "backlog": 172,
     "blnomail": 0,
     "taisho": 0
    },
@@ -53273,9 +53273,9 @@
     "called": 4,
     "cappt": 0,
     "handled": 4,
-    "done": 0,
-    "wip": 4,
-    "backlog": 1,
+    "done": 1,
+    "wip": 3,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": 13
@@ -53404,7 +53404,7 @@
     "handled": 7,
     "done": 1,
     "wip": 6,
-    "backlog": 1,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": 13
@@ -53662,7 +53662,7 @@
     "handled": 8,
     "done": 2,
     "wip": 6,
-    "backlog": 2,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": 7
@@ -53920,7 +53920,7 @@
     "handled": 3,
     "done": 2,
     "wip": 1,
-    "backlog": 2,
+    "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
     "cv": 10
@@ -54307,7 +54307,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 6,
+    "backlog": 4,
     "blnomail": 0,
     "taisho": 0,
     "cv": 8
@@ -54962,7 +54962,7 @@
    "handled": 0,
    "done": 0,
    "wip": 0,
-   "backlog": 1,
+   "backlog": 0,
    "blnomail": 0,
    "taisho": 0
   },
@@ -55377,7 +55377,7 @@
    "appointed": 3
   },
   "2026-12-21": {
-   "called": 75,
+   "called": 91,
    "appointed": 0
   }
  },
