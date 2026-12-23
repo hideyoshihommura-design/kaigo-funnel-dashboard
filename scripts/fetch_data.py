@@ -140,6 +140,14 @@ EXCLUDE_PROP = "kadenjogai"
 LEAD_STAGE_PROP = "ridosuteji"
 LEAD_STAGE_TAISHO = "7. 対象外・失注"
 
+# 業界カテゴリー。まだ架電していない人のうち、ここが下のどれか（または空）の人は
+# 未消化残高（残り）に数えない。画面にも出さない（2026-12-23 ユーザー指示）。
+# 業者の架電リスト（HubSpotのセグメント「架電対象」）は介護・福祉などに絞って
+# いて、この人たちは業者がかけないため。リード数・架電・予約などには影響しない。
+# 対象外（リードステージ7）が付いている人はそちらを優先して数える。
+INDUSTRY_PROP = "gyoukaikategori"
+INDUSTRY_OFF_TARGET = {"他業種・不明", "同業者(対象外)", ""}
+
 # CareTech（別事業）は「受託開発資料請求フォームを出した人」を全員リードに数える
 # （2026-12-04 ユーザー指示）。介護校側で先に入っていた人も含める。route は
 # 最初に入った経路のままなので、route だけでは拾えない。
@@ -344,7 +352,8 @@ def fetch_contacts(token):
     # 外すのに使う。1つでも埋まっていれば架電可能とみなす。
     # 代表番号(検索)＝会社の代表番号なので、本人の番号が無くてもかけられる。
     props = ["hs_object_id", "route", "createdate", "kakutokubishokaicvbi",
-             *PHONE_PROPS, *MAIL_PROPS, EXCLUDE_PROP, LEAD_STAGE_PROP]
+             *PHONE_PROPS, *MAIL_PROPS, EXCLUDE_PROP, LEAD_STAGE_PROP,
+             INDUSTRY_PROP]
     rows = hs_search_all(token, "contacts", groups, props)
     print(f"[info] contacts(route有): {len(rows)}件", file=sys.stderr)
     return rows
@@ -874,6 +883,8 @@ def build(token, sheets_token, channel_map, webinar_cfg, campaign_cfg,
             ),
             "excluded": str(p.get(EXCLUDE_PROP) or "").lower() == "true",
             "taisho": (p.get(LEAD_STAGE_PROP) or "").strip() == LEAD_STAGE_TAISHO,
+            "offtarget": ((p.get(INDUSTRY_PROP) or "").strip()
+                          in INDUSTRY_OFF_TARGET),
         }
     if unknown_routes:
         warn(
@@ -1560,6 +1571,7 @@ def build(token, sheets_token, channel_map, webinar_cfg, campaign_cfg,
     # ぶんも分母に残す。掘り起こせていない在庫が見えるのが目的なので、
     # 架電開始以降の獲得だけに絞ると、その在庫が画面から消える。
     daily_cappts = {}
+    offtarget_n = 0
     for cid, info in cinfo.items():
         first = first_call_of_contact.get(cid)
         appt_days = appt_days_of_contact.get(cid, [])
@@ -1585,6 +1597,10 @@ def build(token, sheets_token, channel_map, webinar_cfg, campaign_cfg,
                 if info.get("taisho"):
                     slot0["taisho"] += 1
                     dslot0["taisho"] += 1
+                    continue
+                # 業界カテゴリーが他業種・不明／同業者／空の人は数えない（表示もしない）。
+                if info.get("offtarget"):
+                    offtarget_n += 1
                     continue
                 slot0["backlog"] += 1
                 dslot0["backlog"] += 1
@@ -1638,6 +1654,8 @@ def build(token, sheets_token, channel_map, webinar_cfg, campaign_cfg,
                 hit = prior[-1]
                 if CALLS_START <= hit <= end_date:
                     daily_cappts[hit] = daily_cappts.get(hit, 0) + 1
+    print(f"[info] 残りから外した（業界カテゴリーが他業種・不明／同業者／空）: "
+          f"{offtarget_n}件", file=sys.stderr)
     for _d_iso in calls_out:
         calls_out[_d_iso]["cappts"] = daily_cappts.get(
             dt.date.fromisoformat(_d_iso), 0)
