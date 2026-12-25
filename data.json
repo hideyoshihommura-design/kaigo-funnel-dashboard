@@ -8866,7 +8866,7 @@
    },
    "web": {
     "leads": 8,
-    "cost": 60313,
+    "cost": 65611,
     "appts": 0,
     "mtgs": 0,
     "props": 0,
@@ -8881,7 +8881,7 @@
     "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
-    "cv": 20
+    "cv": 23
    },
    "line": {
     "leads": 0,
@@ -15844,7 +15844,7 @@
    "cost_days": 8,
    "cost_est_days": 0,
    "cost_manual": false,
-   "cv": 52,
+   "cv": 53,
    "cv_days": 8,
    "cv_est_days": 0,
    "cv_manual": false,
@@ -16053,7 +16053,7 @@
    "spend": 46331,
    "imp": 17739,
    "clicks": 377,
-   "cv": 18
+   "cv": 19
   }
  },
  "adperf_day": {
@@ -17297,7 +17297,7 @@
    "spend": 0,
    "imp": 0,
    "clicks": 0,
-   "cv": 0
+   "cv": 1
   }
  },
  "ad_day": {
@@ -20539,10 +20539,10 @@
   },
   "2026-12-23": {
    "Meta/あおぞらTech": {
-    "spend": 3517,
-    "imp": 645,
-    "clicks": 24,
-    "cv": 0
+    "spend": 5161,
+    "imp": 941,
+    "clicks": 33,
+    "cv": 1
    },
    "Meta/ウェビナー": {
     "spend": 8634,
@@ -20552,11 +20552,17 @@
    }
   },
   "2026-12-24": {
+   "Meta/あおぞらTech": {
+    "spend": 3654,
+    "imp": 606,
+    "clicks": 21,
+    "cv": 1
+   },
    "Meta/ウェビナー": {
     "spend": 0,
     "imp": 0,
     "clicks": 0,
-    "cv": 0
+    "cv": 1
    }
   }
  },
@@ -54881,7 +54887,7 @@
    },
    "web": {
     "leads": 2,
-    "cost": 12151,
+    "cost": 13795,
     "appts": 0,
     "mtgs": 0,
     "props": 0,
@@ -54896,7 +54902,7 @@
     "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
-    "cv": 3
+    "cv": 4
    },
    "line": {
     "leads": 0,
@@ -55010,7 +55016,7 @@
    },
    "web": {
     "leads": 0,
-    "cost": 0,
+    "cost": 3654,
     "appts": 0,
     "mtgs": 0,
     "props": 0,
@@ -55025,7 +55031,7 @@
     "backlog": 0,
     "blnomail": 0,
     "taisho": 0,
-    "cv": 0
+    "cv": 2
    },
    "line": {
     "leads": 0,
