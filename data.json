@@ -1,6 +1,6 @@
 {
  "title": "ホリエモンAI学校 介護校 ファネルダッシュボード",
- "generated_at": "2026-12-29",
+ "generated_at": "2026-12-30",
  "week_starts": [
   "2025-09-01",
   "2025-09-08",
@@ -9050,7 +9050,7 @@
     "taisho": 0
    },
    "caretech": {
-    "leads": 4,
+    "leads": 5,
     "cost": 0,
     "appts": 0,
     "mtgs": 0,
@@ -9063,7 +9063,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 3,
+    "backlog": 4,
     "blnomail": 0,
     "taisho": 0
    },
@@ -12611,7 +12611,7 @@
    "appts": 0,
    "mtgs": 0,
    "called": 0,
-   "leads": 2,
+   "leads": 3,
    "vcalls": 0,
    "vconn": 0,
    "vcalled": 0,
@@ -13311,7 +13311,7 @@
    "won": 0
   },
   "2026-12": {
-   "leads": 25,
+   "leads": 26,
    "called": 7,
    "appts": 1,
    "mtgs": 0,
@@ -13358,8 +13358,8 @@
   },
   "2026-09": {
    "2026-12": 1,
-   "lost": 13,
-   "pending": 3
+   "lost": 14,
+   "pending": 2
   },
   "2026-10": {
    "lost": 11,
@@ -55939,7 +55939,7 @@
     "taisho": 0
    },
    "caretech": {
-    "leads": 1,
+    "leads": 2,
     "cost": 0,
     "appts": 0,
     "mtgs": 0,
@@ -55952,7 +55952,7 @@
     "handled": 0,
     "done": 0,
     "wip": 0,
-    "backlog": 1,
+    "backlog": 2,
     "blnomail": 0,
     "taisho": 0
    },
